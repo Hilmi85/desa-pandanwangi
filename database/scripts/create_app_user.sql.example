@@ -1,0 +1,10 @@
+-- Replace the placeholder with a strong password and use the same value for DB_PASSWORD in .env.
+-- Change the host portion if DB_HOST is not 127.0.0.1.
+CREATE USER IF NOT EXISTS 'pandanwangi_app'@'127.0.0.1'
+    IDENTIFIED BY 'REPLACE_WITH_A_STRONG_PASSWORD';
+
+ALTER USER 'pandanwangi_app'@'127.0.0.1'
+    IDENTIFIED BY 'REPLACE_WITH_A_STRONG_PASSWORD';
+
+GRANT ALL PRIVILEGES ON `pandanwangi_web`.*
+    TO 'pandanwangi_app'@'127.0.0.1';
