@@ -11,6 +11,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Potential;
 use App\Models\Service;
+use App\Models\Tag;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -80,5 +81,24 @@ class PublicContentVisibilityTest extends TestCase
         $this->get('/cari?q=internal')->assertOk()->assertDontSee('Rahasia publikasi tertunda');
         $this->getJson('/cari/saran?q=internal')->assertOk()->assertJsonCount(0);
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('rahasia-publikasi-tertunda');
+    }
+
+    public function test_announcements_can_be_filtered_by_tag(): void
+    {
+        $tag = Tag::query()->create(['name' => 'Bantuan Sosial', 'slug' => 'bantuan-sosial']);
+        $matching = Post::query()->create([
+            'type' => 'announcement', 'title' => 'Penerima bantuan sosial', 'slug' => 'penerima-bantuan-sosial',
+            'content' => 'Daftar penerima bantuan sosial.', 'status' => 'published', 'published_at' => now()->subHour(),
+        ]);
+        $matching->tags()->attach($tag);
+        Post::query()->create([
+            'type' => 'announcement', 'title' => 'Kerja bakti desa', 'slug' => 'kerja-bakti-desa',
+            'content' => 'Kegiatan kerja bakti desa.', 'status' => 'published', 'published_at' => now()->subHour(),
+        ]);
+
+        $this->get('/pengumuman?tag=bantuan-sosial')
+            ->assertOk()
+            ->assertSee('Penerima bantuan sosial')
+            ->assertDontSee('Kerja bakti desa');
     }
 }

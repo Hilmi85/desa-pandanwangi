@@ -332,7 +332,7 @@ erDiagram
 ## Aturan skema dan aplikasi
 
 - Tabel domain memakai `id` auto increment BIGINT serta `created_at` dan `updated_at`. Entitas konten yang ditandai pada prompt memakai `deleted_at` dan Eloquent SoftDeletes. `village_profiles` hanya menerima `singleton_key = main`, dibatasi oleh key unik, model, dan constraint database.
-- `users.role` hanya menerima `super_admin` dan `admin_konten`. Password disimpan di `password_hash`; akun awal membaca nama, email, username, dan password dari `SUPER_ADMIN_*` di `.env` dan wajib mengganti password pertama kali.
+- `users.role` hanya menerima `super_admin` dan `admin_konten`. Password disimpan di `password_hash`; akun awal membaca nama, email, username, dan password dari `SUPER_ADMIN_*` di `.env` dan bisa langsung dipakai masuk tanpa kewajiban mengganti password.
 - Slug dibuat lowercase dari `title` atau `name`, dengan akhiran `-2`, `-3`, dan seterusnya bila sudah ada. Slug kategori unik per `type`; slug konten dan tag unik global. Saat soft delete, slug konten diberi penanda unik bila panjang kolom mencukupi sehingga slug asal bisa dipakai ulang. Saat restore, slug asal dipulihkan atau diberi akhiran unik jika telah dipakai konten lain; slug panjang yang tidak dapat diberi penanda tetap diperiksa oleh generator slug.
 - Kategori, status, tipe konten, tipe statistik, tipe media galeri, dan tipe anggaran menggunakan kolom enum pada migrasi.
 - Relasi anak memakai cascade jika datanya tidak bermakna tanpa induk. Referensi opsional memakai `SET NULL`. File wajib atau yang menjadi anggota galeri/potensi memakai `RESTRICT`, dan model `Media` juga memblokir penghapusan selama file masih direferensikan.

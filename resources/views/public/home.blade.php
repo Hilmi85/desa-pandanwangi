@@ -28,7 +28,12 @@
                         <div class="hero-slide__shade"></div>
                         <div class="hero-slide__content">
                             <p class="hero-badge"><i aria-hidden="true"></i> Pemerintah {{ $settings['village_name'] ?? 'Desa Pandanwangi' }}</p>
-                            <h1 id="hero-title">{{ $banner->title ?: ($settings['welcome_title'] ?? 'Selamat Datang di Desa Pandanwangi') }}</h1>
+                            @php($heroTitle = $banner->title ?: ($settings['welcome_title'] ?? 'Selamat Datang di Desa Pandanwangi'))
+                            @if ($index === 0)
+                                <h1 id="hero-title">{{ $heroTitle }}</h1>
+                            @else
+                                <h2 class="hero-slide__title">{{ $heroTitle }}</h2>
+                            @endif
                             @if ($banner->subtitle)<p>{{ $banner->subtitle }}</p>@elseif(filled($settings['tagline'] ?? null))<p>{{ $settings['tagline'] }}</p>@endif
                             @if ($banner->link_url)<a class="button button--light" href="{{ \App\SafePublicUrl::normalize($banner->link_url) }}" @if(str_starts_with($banner->link_url, 'https://') || str_starts_with($banner->link_url, 'http://')) target="_blank" rel="noopener noreferrer" @endif>{{ $banner->button_text ?: 'Jelajahi' }}</a>@endif
                         </div>

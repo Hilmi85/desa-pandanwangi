@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use App\Models\BudgetYear;
+use App\Models\ContactMessage;
 use App\Models\Document;
 use App\Models\Event;
 use App\Models\Gallery;
@@ -22,6 +23,7 @@ use App\PublicSearch;
 use App\PublicSiteData;
 use App\RichTextSanitizer;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -201,6 +203,50 @@ class PublicSiteController extends Controller
             'mapEmbedUrl' => $embedUrl,
             'breadcrumbs' => [['label' => 'Kontak dan Lokasi']],
         ]);
+    }
+
+    public function submitContact(Request $request): RedirectResponse
+    {
+        if (filled($request->input('website_url'))) {
+            return back()->with('contact_status', 'Terima kasih. Pesan Anda sudah kami terima dan akan ditindaklanjuti petugas desa.');
+        }
+
+        $request->merge([
+            'name' => trim((string) $request->input('name')),
+            'contact' => trim((string) $request->input('contact')),
+            'message' => trim((string) $request->input('message')),
+        ]);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'contact' => ['required', 'string', 'max:150'],
+            'message' => ['required', 'string', 'min:10', 'max:2000'],
+            'privacy' => ['accepted'],
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'name.max' => 'Nama maksimal 100 karakter.',
+            'contact.required' => 'Email atau nomor telepon wajib diisi.',
+            'contact.max' => 'Email atau nomor telepon maksimal 150 karakter.',
+            'message.required' => 'Pesan wajib diisi.',
+            'message.min' => 'Pesan minimal 10 karakter.',
+            'message.max' => 'Pesan maksimal 2000 karakter.',
+            'privacy.accepted' => 'Anda perlu menyetujui kebijakan privasi.',
+        ], [
+            'name' => 'Nama',
+            'contact' => 'Email atau nomor telepon',
+            'message' => 'Pesan',
+            'privacy' => 'Persetujuan kebijakan privasi',
+        ]);
+
+        ContactMessage::query()->create([
+            'name' => $validated['name'],
+            'contact' => $validated['contact'],
+            'message' => $validated['message'],
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        return back()->with('contact_status', 'Terima kasih. Pesan Anda sudah kami terima dan akan ditindaklanjuti petugas desa.');
     }
 
     public function search(Request $request): View

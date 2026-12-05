@@ -40,7 +40,7 @@ class InitialAdminSeeder extends Seeder
                 'role' => UserRole::SuperAdmin,
                 'is_active' => true,
                 'failed_login_count' => 0,
-                'must_change_password' => true,
+                'must_change_password' => false,
             ],
         );
 

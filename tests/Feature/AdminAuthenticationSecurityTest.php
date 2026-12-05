@@ -4,8 +4,10 @@ namespace Tests\Feature;
 
 use App\Http\Middleware\ApplySecurityHeaders;
 use App\Models\User;
+use App\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -57,6 +59,55 @@ class AdminAuthenticationSecurityTest extends TestCase
 
         $this->assertNotSame($oldSessionId, $this->app['session.store']->getId());
         $this->get('/admin/pengaturan')->assertRedirect(route('admin.password.first.edit'));
+    }
+
+    public function test_admin_created_users_can_sign_in_without_being_forced_to_change_password(): void
+    {
+        $superAdmin = User::factory()->create(['role' => UserRole::SuperAdmin]);
+
+        $response = $this->actingAs($superAdmin)->post(route('admin.users.store'), [
+            'name' => 'Operator Baru',
+            'username' => 'operator-baru',
+            'email' => 'operator-baru@example.test',
+            'role' => 'admin_konten',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('temporary_password');
+        $created = User::query()->where('username', 'operator-baru')->firstOrFail();
+        $this->assertFalse($created->must_change_password);
+        $password = session('temporary_password')['password'];
+
+        Auth::logout();
+
+        $this->post('/admin/login', [
+            'identity' => $created->email,
+            'password' => $password,
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($created);
+    }
+
+    public function test_super_admin_password_reset_lets_the_user_sign_in_immediately(): void
+    {
+        $superAdmin = User::factory()->create(['role' => UserRole::SuperAdmin]);
+        $target = User::factory()->create(['password_hash' => 'OldPassword2026!']);
+
+        $response = $this->actingAs($superAdmin)->post(route('admin.users.password.reset', $target));
+
+        $response->assertRedirect();
+        $response->assertSessionHas('temporary_password');
+        $this->assertFalse($target->refresh()->must_change_password);
+        $newPassword = session('temporary_password')['password'];
+
+        Auth::logout();
+
+        $this->post('/admin/login', [
+            'identity' => $target->email,
+            'password' => $newPassword,
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($target);
     }
 
     public function test_reset_request_response_does_not_reveal_whether_an_account_exists(): void

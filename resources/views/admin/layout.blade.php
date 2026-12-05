@@ -11,6 +11,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="admin-shell" data-idle-url="{{ route('admin.session.extend') }}" data-clear-draft="{{ session('clear_draft') }}">
+    @php
+        $adminInitial = mb_strtoupper(mb_substr(auth()->user()->name, 0, 1));
+    @endphp
     <a class="skip-link" href="#konten-admin">Lewati ke konten</a>
     <div class="admin-backdrop" data-admin-backdrop hidden></div>
     <aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
@@ -23,27 +26,46 @@
                 <section class="admin-nav__group" aria-label="{{ $group['group'] }}">
                     <h2>{{ $group['group'] }}</h2>
                     @foreach ($group['items'] as $item)
-                        <a href="{{ $item['url'] }}" @if(request()->url() === $item['url']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                        @php
+                            $itemPath = rtrim((string) parse_url($item['url'], PHP_URL_PATH), '/') ?: '/admin';
+                            $currentPath = rtrim(request()->getPathInfo(), '/') ?: '/';
+                            $isActive = $itemPath === '/admin'
+                                ? $currentPath === '/admin'
+                                : $currentPath === $itemPath || str_starts_with($currentPath, $itemPath.'/');
+                        @endphp
+                        <a href="{{ $item['url'] }}" @if($isActive) aria-current="page" @endif>
+                            <x-icon :name="$item['icon'] ?? 'circle-help'" size="18" class="icon admin-nav__icon" />
+                            <span>{{ $item['label'] }}</span>
+                        </a>
                     @endforeach
                 </section>
             @endforeach
         </nav>
         <div class="admin-sidebar__bottom">
-            <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer">Lihat Website ↗</a>
-            <span>{{ auth()->user()->name }} · {{ auth()->user()->roleLabel() }}</span>
-            <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="button button--ghost button--small" type="submit">Keluar</button></form>
+            <a class="admin-sidebar__user" href="{{ route('admin.profile.edit') }}" aria-label="Buka profil {{ auth()->user()->name }}">
+                <span class="admin-sidebar__avatar" aria-hidden="true">{{ $adminInitial }}</span>
+                <span class="admin-sidebar__user-text"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->roleLabel() }}</small></span>
+            </a>
+            <a class="admin-sidebar__site-link" href="{{ route('home') }}" target="_blank" rel="noopener noreferrer"><x-icon name="globe" size="16" /> Lihat Website <x-icon name="arrow-up-right" size="14" /></a>
+            <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="button button--ghost button--small" type="submit"><x-icon name="log-out" size="16" /> Keluar</button></form>
         </div>
     </aside>
     <div class="admin-main">
         <header class="admin-topbar">
-            <button class="button button--ghost admin-menu-toggle" type="button" data-admin-menu-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Buka menu">☰</button>
+            <button class="button button--ghost admin-menu-toggle" type="button" data-admin-menu-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Buka menu"><x-icon name="menu" size="20" /></button>
             <form class="admin-quick-search" action="{{ route('admin.modules.index', 'berita') }}" method="GET" role="search">
+                <x-icon name="search" size="17" class="admin-quick-search__icon" />
                 <label class="sr-only" for="admin-quick-search">Cari konten admin</label>
                 <input id="admin-quick-search" name="q" type="search" placeholder="Cari judul konten…" value="{{ request('q') }}">
                 <button class="button button--secondary button--small" type="submit">Cari</button>
             </form>
-            <a class="button button--secondary button--small" href="{{ route('admin.profile.edit') }}">Profil Saya</a>
-            <a class="button button--ghost button--small" href="{{ route('admin.password.edit') }}">Ganti kata sandi</a>
+            <div class="admin-topbar__actions">
+                <a class="admin-user-chip" href="{{ route('admin.profile.edit') }}" aria-label="Buka profil {{ auth()->user()->name }}">
+                    <span class="admin-user-chip__avatar" aria-hidden="true">{{ $adminInitial }}</span>
+                    <span class="admin-user-chip__text"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->roleLabel() }}</small></span>
+                </a>
+                <a class="button button--ghost button--small admin-topbar__password" href="{{ route('admin.password.edit') }}">Ganti kata sandi</a>
+            </div>
         </header>
         <main id="konten-admin" class="admin-content">
             @if (session('status'))

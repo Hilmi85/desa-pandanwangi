@@ -68,6 +68,7 @@ class SiteSettingsSeeder extends Seeder
         $header = [
             ['Beranda', '/', []],
             ['Profil Desa', '/profil', [
+                ['Ringkasan Profil', '/profil'],
                 ['Sejarah', '/profil/sejarah'],
                 ['Visi dan Misi', '/profil/visi-misi'],
                 ['Geografis', '/profil/geografis'],
@@ -75,14 +76,22 @@ class SiteSettingsSeeder extends Seeder
                 ['Pemerintahan', '/profil/pemerintahan'],
                 ['Dusun', '/profil/dusun'],
             ]],
-            ['Berita', '/berita', []],
-            ['Pengumuman', '/pengumuman', []],
-            ['Agenda', '/agenda', []],
-            ['Galeri', '/galeri', []],
-            ['Transparansi', '/transparansi', []],
-            ['Informasi Layanan', '/layanan', []],
-            ['Potensi Desa', '/potensi', []],
-            ['Statistik', '/statistik', []],
+            ['Informasi', '/berita', [
+                ['Berita', '/berita'],
+                ['Pengumuman', '/pengumuman'],
+                ['Agenda', '/agenda'],
+                ['Galeri', '/galeri'],
+            ]],
+            ['Transparansi', '/transparansi', [
+                ['Ikhtisar Transparansi', '/transparansi'],
+                ['APBDes', '/transparansi/apbdes'],
+                ['Dokumen Publik', '/transparansi/dokumen'],
+                ['Statistik', '/statistik'],
+            ]],
+            ['Layanan', '/layanan', [
+                ['Informasi Layanan', '/layanan'],
+                ['Potensi Desa', '/potensi'],
+            ]],
             ['Kontak', '/kontak', []],
         ];
 
@@ -93,6 +102,25 @@ class SiteSettingsSeeder extends Seeder
             );
 
             foreach ($children as $childOrder => [$childLabel, $childUrl]) {
+                // Pindahkan menu utama lama dengan tujuan yang sama ke dalam dropdown
+                // agar struktur baru tidak menghasilkan menu ganda.
+                $legacyIds = MenuItem::query()
+                    ->where('location', 'header')
+                    ->whereNull('parent_id')
+                    ->where('label', $childLabel)
+                    ->where('url', $childUrl)
+                    ->whereKeyNot($parent->getKey())
+                    ->doesntHave('children')
+                    ->pluck('id');
+
+                if ($legacyIds->isNotEmpty()) {
+                    MenuItem::query()->whereKey($legacyIds)->update([
+                        'parent_id' => $parent->getKey(),
+                        'sort_order' => $childOrder + 1,
+                        'is_active' => true,
+                    ]);
+                }
+
                 MenuItem::query()->updateOrCreate(
                     ['location' => 'header', 'parent_id' => $parent->id, 'label' => $childLabel],
                     ['url' => $childUrl, 'route_name' => null, 'target' => '_self', 'sort_order' => $childOrder + 1, 'is_active' => true],

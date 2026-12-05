@@ -77,7 +77,9 @@
                 @endif
                 @include('public.partials.pagination', ['paginator' => $items])
             @else
-                @include('public.partials.empty', ['title' => $module === 'berita' ? 'Belum ada berita' : 'Belum ada informasi', 'message' => 'Coba ubah kata kunci atau filter, atau kunjungi lagi nanti.', 'actionUrl' => route($routeName), 'actionLabel' => 'Hapus filter'])
+                @php($emptyTitles = ['berita' => 'Belum ada berita', 'pengumuman' => 'Belum ada pengumuman', 'agenda' => 'Belum ada agenda', 'layanan' => 'Belum ada layanan', 'potensi' => 'Belum ada potensi'])
+                @php($hasFilters = request()->hasAny(['q', 'kategori', 'tag', 'arsip', 'urutan', 'bulan', 'tanggal', 'status', 'tipe']))
+                @include('public.partials.empty', ['title' => $emptyTitles[$module] ?? 'Belum ada informasi', 'message' => $hasFilters ? 'Coba ubah kata kunci atau filter, atau kunjungi lagi nanti.' : 'Informasi untuk bagian ini belum tersedia. Silakan kunjungi lagi nanti.', 'actionUrl' => $hasFilters ? route($routeName) : null, 'actionLabel' => 'Hapus filter'])
             @endif
             @if ($module === 'agenda')</div>@endif
             @if ($module === 'layanan')<p class="empty-inline" data-live-empty hidden>Tidak ada layanan yang cocok dengan kata kunci tersebut.</p>@endif

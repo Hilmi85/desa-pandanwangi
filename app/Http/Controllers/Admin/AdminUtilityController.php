@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -545,12 +546,26 @@ class AdminUtilityController extends Controller
             'username' => ['required', 'alpha_dash', 'max:80', Rule::unique('users', 'username')],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'role' => ['required', Rule::in(['super_admin', 'admin_konten'])],
-        ]);
-        $temporaryPassword = Str::password(16, symbols: false);
-        $user = User::query()->create($data + ['password_hash' => $temporaryPassword, 'must_change_password' => true, 'is_active' => true]);
+            'password' => ['nullable', 'string', Password::min(10)->mixedCase()->numbers()],
+        ], [
+            'password.min' => 'Kata sandi minimal 10 karakter.',
+            'password.mixed' => 'Kata sandi harus memuat huruf besar dan huruf kecil.',
+            'password.numbers' => 'Kata sandi harus memuat angka.',
+        ], ['password' => 'Kata sandi']);
+
+        if (filled($data['password'] ?? null)) {
+            $normalizedPassword = mb_strtolower((string) $data['password']);
+            if (in_array($normalizedPassword, [mb_strtolower($data['username']), mb_strtolower($data['email'])], true)) {
+                throw ValidationException::withMessages(['password' => 'Kata sandi tidak boleh sama dengan nama pengguna atau email.']);
+            }
+        }
+
+        $initialPassword = $data['password'] ?? Str::password(16, symbols: false);
+        unset($data['password']);
+        $user = User::query()->create($data + ['password_hash' => $initialPassword, 'must_change_password' => false, 'is_active' => true]);
         app(AuditTrail::class)->record('user_created', $user, 'Membuat akun pengguna '.$user->username, null, ['name' => $user->name, 'email' => $user->email, 'role' => $user->role->value]);
 
-        return back()->with('temporary_password', ['username' => $user->username, 'password' => $temporaryPassword])->with('status', 'Akun dibuat. Bagikan kata sandi sementara secara aman.');
+        return back()->with('temporary_password', ['username' => $user->username, 'email' => $user->email, 'password' => $initialPassword])->with('status', 'Akun dibuat. Pengguna dapat langsung masuk memakai email dan kata sandi ini.');
     }
 
     public function toggleUser(User $user): RedirectResponse
@@ -596,18 +611,18 @@ class AdminUtilityController extends Controller
     public function resetUserPassword(User $user): RedirectResponse
     {
         abort_if($user->is(auth()->user()), 422, 'Gunakan halaman Profil Saya untuk mengganti kata sandi sendiri.');
-        $temporaryPassword = Str::password(16, symbols: false);
+        $newPassword = Str::password(16, symbols: false);
         $user->forceFill([
-            'password_hash' => $temporaryPassword,
-            'must_change_password' => true,
+            'password_hash' => $newPassword,
+            'must_change_password' => false,
             'failed_login_count' => 0,
             'locked_until' => null,
         ])->save();
-        app(AuditTrail::class)->record('password_reset', $user, 'Membuat kata sandi sementara untuk '.$user->username);
+        app(AuditTrail::class)->record('password_reset', $user, 'Membuat kata sandi baru untuk '.$user->username);
 
         return back()
-            ->with('temporary_password', ['username' => $user->username, 'password' => $temporaryPassword])
-            ->with('status', 'Kata sandi sementara dibuat. Bagikan secara aman kepada pemilik akun.');
+            ->with('temporary_password', ['username' => $user->username, 'email' => $user->email, 'password' => $newPassword])
+            ->with('status', 'Kata sandi baru dibuat. Pengguna dapat langsung masuk memakai kata sandi ini.');
     }
 
     public function deleteUser(User $user): RedirectResponse

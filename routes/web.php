@@ -77,6 +77,7 @@ Route::get('/transparansi/{year}', [PublicContentController::class, 'budget'])
 Route::get('/statistik', [PublicSiteController::class, 'statistics'])->name('statistics');
 Route::get('/statistik.csv', [PublicContentController::class, 'statisticsCsv'])->name('statistics.csv');
 Route::get('/kontak', [PublicSiteController::class, 'contact'])->name('contact');
+Route::post('/kontak', [PublicSiteController::class, 'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 Route::get('/cari/saran', [PublicSiteController::class, 'searchSuggestions'])->middleware('throttle:60,1')->name('search.suggestions');
 Route::get('/cari', [PublicSiteController::class, 'search'])->middleware('throttle:30,1')->name('search');
 Route::get('/peta-situs', [PublicSiteController::class, 'sitemap'])->name('sitemap');

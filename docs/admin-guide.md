@@ -6,7 +6,7 @@ Panduan ini untuk perangkat desa yang mengelola informasi pada website.
 
 1. Buka alamat website diikuti `/admin/login`.
 2. Masukkan nama pengguna atau email dan kata sandi.
-3. Saat diminta, ganti kata sandi awal dengan kata sandi pribadi minimal 10 karakter.
+3. Akun baru buatan Super Admin bisa langsung dipakai dengan email/nama pengguna dan kata sandi yang diberikan. Ganti kata sandi kapan saja melalui **Ganti kata sandi** bila ingin memakai kata sandi pribadi.
 4. Pilih **Profil Saya** untuk memperbarui nama dan email. Gunakan **Ganti kata sandi** bila perlu.
 5. Pilih **Keluar** setelah selesai. Jika sesi lama tidak aktif, masuk kembali.
 
