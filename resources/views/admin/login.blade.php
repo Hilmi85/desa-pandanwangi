@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><title>Masuk Admin | Desa Pandanwangi</title>
+    <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B2F1E"><title>Masuk Admin | Desa Pandanwangi</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head><body class="admin-login-page">
     <main class="admin-login-card">
@@ -19,7 +19,7 @@
                 <label for="captcha_answer">Pemeriksaan sederhana: {{ session('admin.login.challenge.left') }} + {{ session('admin.login.challenge.right') }} = ?</label>
                 <input id="captcha_answer" name="captcha_answer" inputmode="numeric" type="number" required>
             @endif
-            <button type="submit" class="button button--primary button--large">Masuk</button>
+            <button type="submit" class="button button--primary button--lg">Masuk</button>
         </form>
         <a href="{{ route('admin.password.forgot') }}">Lupa kata sandi?</a>
     </main>

@@ -7,6 +7,7 @@ const closeMenu = () => {
     mobileNavigation.hidden = true;
     document.body.classList.remove('has-mobile-navigation');
     menu?.setAttribute('aria-expanded', 'false');
+    mobileNavigation.querySelectorAll('details[open]').forEach((dropdown) => { dropdown.open = false; });
     menu?.focus();
 };
 
@@ -21,7 +22,17 @@ document.querySelector('[data-close-menu]')?.addEventListener('click', closeMenu
 mobileNavigation?.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeMenu();
 });
+document.addEventListener('pointerdown', (event) => {
+    if (!mobileNavigation || mobileNavigation.hidden) return;
+    if (mobileNavigation.contains(event.target) || menu?.contains(event.target)) return;
+    closeMenu();
+});
 mobileNavigation?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        return;
+    }
     if (event.key !== 'Tab') return;
     const focusable = [...mobileNavigation.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled])')];
     const first = focusable[0];
@@ -35,15 +46,55 @@ mobileNavigation?.addEventListener('keydown', (event) => {
     }
 });
 
-document.querySelectorAll('.desktop-nav .nav-dropdown').forEach((dropdown) => {
-    dropdown.addEventListener('pointerenter', () => { dropdown.open = true; });
-    dropdown.addEventListener('pointerleave', () => {
-        if (!dropdown.contains(document.activeElement)) dropdown.open = false;
+const desktopDropdowns = [...document.querySelectorAll('.desktop-nav .nav-dropdown')];
+const closeDesktopDropdowns = (except) => {
+    desktopDropdowns.forEach((dropdown) => {
+        if (dropdown !== except && dropdown.open) dropdown.open = false;
     });
-    dropdown.addEventListener('focusin', () => { dropdown.open = true; });
+};
+desktopDropdowns.forEach((dropdown) => {
+    const summary = dropdown.querySelector(':scope > summary');
+    let closeTimer;
+
+    const cancelClose = () => {
+        if (closeTimer) {
+            window.clearTimeout(closeTimer);
+            closeTimer = undefined;
+        }
+    };
+    const scheduleClose = () => {
+        cancelClose();
+        closeTimer = window.setTimeout(() => {
+            closeTimer = undefined;
+            if (!dropdown.contains(document.activeElement)) dropdown.open = false;
+        }, 300);
+    };
+
+    dropdown.addEventListener('toggle', () => {
+        if (dropdown.open) closeDesktopDropdowns(dropdown);
+    });
+    dropdown.addEventListener('pointerenter', () => {
+        cancelClose();
+        dropdown.open = true;
+    });
+    dropdown.addEventListener('pointerleave', scheduleClose);
+    dropdown.addEventListener('focusin', () => {
+        cancelClose();
+        dropdown.open = true;
+    });
     dropdown.addEventListener('focusout', (event) => {
-        if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
+        if (!dropdown.contains(event.relatedTarget)) scheduleClose();
     });
+    dropdown.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !dropdown.open) return;
+        event.preventDefault();
+        cancelClose();
+        dropdown.open = false;
+        summary?.focus();
+    });
+});
+document.addEventListener('pointerdown', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('.desktop-nav .nav-dropdown')) closeDesktopDropdowns();
 });
 
 const searchDialog = document.querySelector('[data-search-dialog]');
@@ -245,6 +296,11 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
     let active = 0;
     let paused = prefersReducedMotion;
     let timer;
+    if (paused && pauseButton) {
+        pauseButton.setAttribute('aria-pressed', 'true');
+        const label = pauseButton.querySelector('[data-slide-pause-label]');
+        if (label) label.textContent = 'Putar';
+    }
     const showSlide = (index) => {
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, slideIndex) => {

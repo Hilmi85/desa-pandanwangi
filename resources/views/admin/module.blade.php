@@ -59,7 +59,7 @@
 </tr>
 @endforeach
 </tbody></table></div>
-<div class="admin-pagination">{{ $items->onEachSide(1)->links() }}</div>
+{{ $items->onEachSide(1)->links('admin.pagination') }}
 @else
     <section class="admin-empty"><span aria-hidden="true">✦</span><h2>{{ $isTrash ? 'Sampah masih kosong' : 'Belum ada '.strtolower($definition['title']) }}</h2><p>{{ $isTrash ? 'Data yang dihapus akan muncul di sini.' : 'Tambahkan informasi pertama agar warga dapat membacanya di website.' }}</p>@if(!$isTrash && auth()->user()->hasPermission($definition['permission'].'.create'))<a class="button button--primary" href="{{ route('admin.modules.create', $definition['key']) }}">Tambah {{ $definition['singular'] }}</a>@endif</section>
 @endif

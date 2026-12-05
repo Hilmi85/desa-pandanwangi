@@ -12,6 +12,39 @@
                 @if(filled($settings['email'] ?? null))<article class="info-panel"><span class="contact-icon"><x-icon name="mail" size="22" /></span><h2>Email</h2><a class="text-link" href="mailto:{{ $settings['email'] }}">{{ $settings['email'] }}</a></article>@endif
             </section>
 
+            <section class="info-panel contact-form-panel" aria-labelledby="contact-form-title">
+                <p class="eyebrow">Formulir pesan</p>
+                <h2 id="contact-form-title">Kirim pesan ke kantor desa</h2>
+                <p>Isi formulir berikut untuk menyampaikan pertanyaan atau aspirasi. Petugas desa akan menindaklanjuti melalui kontak yang Anda cantumkan.</p>
+                @if (session('contact_status'))
+                    <div class="alert alert--success" role="status"><x-icon name="circle-check" size="20" /> <span>{{ session('contact_status') }}</span></div>
+                @endif
+                <form class="contact-form" method="POST" action="{{ route('contact.submit') }}">
+                    @csrf
+                    <div class="contact-form__grid">
+                        <label for="contact-name">Nama
+                            <input id="contact-name" name="name" type="text" value="{{ old('name') }}" maxlength="100" autocomplete="name" required @error('name') aria-invalid="true" aria-describedby="contact-name-error" @enderror>
+                            @error('name')<span class="form-error" id="contact-name-error"><x-icon name="circle-alert" size="16" /> {{ $message }}</span>@enderror
+                        </label>
+                        <label for="contact-contact">Email atau nomor telepon
+                            <input id="contact-contact" name="contact" type="text" value="{{ old('contact') }}" maxlength="150" autocomplete="email" required @error('contact') aria-invalid="true" aria-describedby="contact-contact-error" @enderror>
+                            @error('contact')<span class="form-error" id="contact-contact-error"><x-icon name="circle-alert" size="16" /> {{ $message }}</span>@enderror
+                        </label>
+                    </div>
+                    <label for="contact-message">Pesan
+                        <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="2000" required @error('message') aria-invalid="true" aria-describedby="contact-message-error" @enderror>{{ old('message') }}</textarea>
+                        @error('message')<span class="form-error" id="contact-message-error"><x-icon name="circle-alert" size="16" /> {{ $message }}</span>@enderror
+                    </label>
+                    <label class="contact-form__consent" for="contact-privacy">
+                        <input id="contact-privacy" name="privacy" type="checkbox" value="1" required @checked(old('privacy')) @error('privacy') aria-invalid="true" aria-describedby="contact-privacy-error" @enderror>
+                        <span>Saya setuju data yang saya kirim diproses sesuai <a href="{{ route('privacy') }}">kebijakan privasi</a>.</span>
+                    </label>
+                    @error('privacy')<span class="form-error" id="contact-privacy-error"><x-icon name="circle-alert" size="16" /> {{ $message }}</span>@enderror
+                    <div class="contact-form__trap" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website_url" type="text" tabindex="-1" autocomplete="off"></div>
+                    <div><button class="button button--primary" type="submit"><x-icon name="message-circle" size="18" /> Kirim pesan</button></div>
+                </form>
+            </section>
+
             <section class="info-panel service-hours" aria-labelledby="hours-heading">
                 <div class="section-heading section-heading--compact"><div><p class="eyebrow">Informasi pelayanan</p><h2 id="hours-heading">Jam pelayanan</h2></div><span class="status-pill {{ $isOfficeOpen ? 'status-pill--open' : '' }}"><x-icon :name="$isOfficeOpen ? 'circle-check' : 'clock'" size="18" />{{ $isOfficeOpen ? 'Sedang buka' : 'Sedang tutup' }}</span></div>
                 @php($dayMap = ['monday' => 'Senin', 'tuesday' => 'Selasa', 'wednesday' => 'Rabu', 'thursday' => 'Kamis', 'friday' => 'Jumat', 'saturday' => 'Sabtu', 'sunday' => 'Minggu'])

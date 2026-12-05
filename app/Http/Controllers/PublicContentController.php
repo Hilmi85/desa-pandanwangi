@@ -103,12 +103,12 @@ class PublicContentController extends Controller
                         ? $query->whereNotNull('expired_at')->where('expired_at', '<', now())
                         : $query->whereNull('expired_at')->orWhere('expired_at', '>=', now());
                 });
-            } else {
-                $tagSlug = trim((string) ($filters['tag'] ?? ''));
+            }
 
-                if ($tagSlug !== '') {
-                    $query->whereHas('tags', static fn ($tag) => $tag->where('slug', $tagSlug));
-                }
+            $tagSlug = trim((string) ($filters['tag'] ?? ''));
+
+            if ($tagSlug !== '') {
+                $query->whereHas('tags', static fn ($tag) => $tag->where('slug', $tagSlug));
             }
 
             if ($module === 'pengumuman') {

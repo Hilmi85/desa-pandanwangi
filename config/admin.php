@@ -176,15 +176,52 @@ return [
         ],
     ],
     'navigation' => [
-        ['group' => 'Utama', 'items' => [['label' => 'Dashboard', 'route' => 'admin.dashboard', 'permission' => 'dashboard.view']]],
-        ['group' => 'Konten', 'items' => [['label' => 'Berita', 'module' => 'berita'], ['label' => 'Pengumuman', 'module' => 'pengumuman'], ['label' => 'Agenda', 'module' => 'agenda'], ['label' => 'Galeri', 'module' => 'galeri'], ['label' => 'Halaman Statis', 'module' => 'halaman'], ['label' => 'Kategori', 'module' => 'kategori'], ['label' => 'Tag', 'module' => 'tag']]],
-        ['group' => 'Transparansi', 'items' => [['label' => 'APBDes', 'module' => 'apbdes'], ['label' => 'Dokumen Publik', 'module' => 'dokumen']]],
-        ['group' => 'Layanan & Potensi', 'items' => [['label' => 'Informasi Layanan', 'module' => 'layanan'], ['label' => 'Potensi Desa', 'module' => 'potensi']]],
-        ['group' => 'Profil & Data', 'items' => [['label' => 'Profil Desa', 'route' => 'admin.village-profile.edit', 'permission' => 'profile.view'], ['label' => 'Perangkat Desa', 'module' => 'perangkat-desa'], ['label' => 'Dusun', 'module' => 'dusun'], ['label' => 'Statistik Desa', 'module' => 'statistik'], ['label' => 'Angka Ringkas Beranda', 'module' => 'angka-ringkas']]],
-        ['group' => 'Tampilan', 'items' => [['label' => 'Banner Beranda', 'module' => 'banner'], ['label' => 'Layanan Cepat', 'module' => 'layanan-cepat'], ['label' => 'Menu Navigasi', 'route' => 'admin.menu.index', 'permission' => 'menus.manage']]],
-        ['group' => 'Media', 'items' => [['label' => 'Pustaka Media', 'route' => 'admin.media.index', 'permission' => 'media.view']]],
-        ['group' => 'Kotak Masuk', 'items' => [['label' => 'Pesan Masuk', 'route' => 'admin.messages.index', 'permission' => 'messages.view']]],
-        ['group' => 'Sistem', 'permission' => 'settings.manage', 'items' => [['label' => 'Pengguna', 'route' => 'admin.users.index', 'permission' => 'users.manage'], ['label' => 'Pengaturan Situs', 'route' => 'admin.settings.edit', 'permission' => 'settings.manage'], ['label' => 'Log Aktivitas', 'route' => 'admin.audit.index', 'permission' => 'audit.view'], ['label' => 'Backup & Pemeliharaan', 'route' => 'admin.system.index', 'permission' => 'backup.manage']]],
-        ['group' => 'Bantuan', 'items' => [['label' => 'Panduan', 'route' => 'admin.guide', 'permission' => 'guide.view']]],
+        ['group' => 'Utama', 'items' => [
+            ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'permission' => 'dashboard.view', 'icon' => 'home'],
+        ]],
+        ['group' => 'Konten', 'items' => [
+            ['label' => 'Berita', 'module' => 'berita', 'icon' => 'file-text'],
+            ['label' => 'Pengumuman', 'module' => 'pengumuman', 'icon' => 'megaphone'],
+            ['label' => 'Agenda', 'module' => 'agenda', 'icon' => 'calendar'],
+            ['label' => 'Galeri', 'module' => 'galeri', 'icon' => 'image'],
+            ['label' => 'Halaman Statis', 'module' => 'halaman', 'icon' => 'book-open'],
+            ['label' => 'Kategori', 'module' => 'kategori', 'icon' => 'tag'],
+            ['label' => 'Tag', 'module' => 'tag', 'icon' => 'tag'],
+        ]],
+        ['group' => 'Transparansi', 'items' => [
+            ['label' => 'APBDes', 'module' => 'apbdes', 'icon' => 'chart'],
+            ['label' => 'Dokumen Publik', 'module' => 'dokumen', 'icon' => 'file-text'],
+        ]],
+        ['group' => 'Layanan & Potensi', 'items' => [
+            ['label' => 'Informasi Layanan', 'module' => 'layanan', 'icon' => 'store'],
+            ['label' => 'Potensi Desa', 'module' => 'potensi', 'icon' => 'leaf'],
+        ]],
+        ['group' => 'Profil & Data', 'items' => [
+            ['label' => 'Profil Desa', 'route' => 'admin.village-profile.edit', 'permission' => 'profile.view', 'icon' => 'building'],
+            ['label' => 'Perangkat Desa', 'module' => 'perangkat-desa', 'icon' => 'users'],
+            ['label' => 'Dusun', 'module' => 'dusun', 'icon' => 'map'],
+            ['label' => 'Statistik Desa', 'module' => 'statistik', 'icon' => 'chart'],
+            ['label' => 'Angka Ringkas Beranda', 'module' => 'angka-ringkas', 'icon' => 'sparkles'],
+        ]],
+        ['group' => 'Tampilan', 'items' => [
+            ['label' => 'Banner Beranda', 'module' => 'banner', 'icon' => 'image'],
+            ['label' => 'Layanan Cepat', 'module' => 'layanan-cepat', 'icon' => 'sparkles'],
+            ['label' => 'Menu Navigasi', 'route' => 'admin.menu.index', 'permission' => 'menus.manage', 'icon' => 'menu'],
+        ]],
+        ['group' => 'Media', 'items' => [
+            ['label' => 'Pustaka Media', 'route' => 'admin.media.index', 'permission' => 'media.view', 'icon' => 'image'],
+        ]],
+        ['group' => 'Kotak Masuk', 'items' => [
+            ['label' => 'Pesan Masuk', 'route' => 'admin.messages.index', 'permission' => 'messages.view', 'icon' => 'message-circle'],
+        ]],
+        ['group' => 'Sistem', 'permission' => 'settings.manage', 'items' => [
+            ['label' => 'Pengguna', 'route' => 'admin.users.index', 'permission' => 'users.manage', 'icon' => 'users'],
+            ['label' => 'Pengaturan Situs', 'route' => 'admin.settings.edit', 'permission' => 'settings.manage', 'icon' => 'settings'],
+            ['label' => 'Log Aktivitas', 'route' => 'admin.audit.index', 'permission' => 'audit.view', 'icon' => 'clock'],
+            ['label' => 'Backup & Pemeliharaan', 'route' => 'admin.system.index', 'permission' => 'backup.manage', 'icon' => 'download'],
+        ]],
+        ['group' => 'Bantuan', 'items' => [
+            ['label' => 'Panduan', 'route' => 'admin.guide', 'permission' => 'guide.view', 'icon' => 'book-open'],
+        ]],
     ],
 ];

@@ -22,9 +22,19 @@ class PublicSearch
         return $query->paginate(12)->withQueryString();
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function counts(string $term): array
     {
-        return $this->query($term)->get()->groupBy('kind')->map->count()->all();
+        return $this->query($term)
+            ->reorder()
+            ->select('kind')
+            ->selectRaw('count(*) as total')
+            ->groupBy('kind')
+            ->pluck('total', 'kind')
+            ->map(static fn ($total): int => (int) $total)
+            ->all();
     }
 
     public function suggestions(string $term)

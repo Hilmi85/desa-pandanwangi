@@ -838,7 +838,9 @@ class AdminAccessMatrixTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('status', 'Mode pemeliharaan aktif. Website publik menampilkan pemberitahuan perbaikan.');
 
-        $this->get('/')->assertStatus(503)->assertSee('Sedang dalam perbaikan')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $response = $this->get('/');
+        $response->assertStatus(503)->assertSee('Sedang dalam perbaikan')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->assertStringStartsWith('<!doctype html>', $response->getContent());
         $this->get('/admin/login')->assertRedirect('/admin');
 
         $this->post('/admin/sistem/pemeliharaan')->assertRedirect();
