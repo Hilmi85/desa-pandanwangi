@@ -8,25 +8,25 @@ Catatan ini merangkum seluruh langkah menjalankan website Desa Pandanwangi dari 
 
 ## 1. Informasi aplikasi
 
-| Item | Nilai |
-| --- | --- |
-| Framework | Laravel 13 |
-| PHP | 8.3 atau lebih baru |
-| Database | MySQL 8 |
-| Frontend | Tailwind CSS v4 + Vite 8 |
-| Bahasa aplikasi | Indonesia |
-| Zona waktu | Asia/Jakarta |
-| URL lokal | http://localhost:8000 |
+| Item            | Nilai                    |
+| --------------- | ------------------------ |
+| Framework       | Laravel 13               |
+| PHP             | 8.3 atau lebih baru      |
+| Database        | MySQL 8                  |
+| Frontend        | Tailwind CSS v4 + Vite 8 |
+| Bahasa aplikasi | Indonesia                |
+| Zona waktu      | Asia/Jakarta             |
+| URL lokal       | http://localhost:8000    |
 
 ---
 
 ## 2. Kredensial admin
 
-| Item | Nilai |
-| --- | --- |
-| URL login | http://localhost:8000/admin/login |
-| Email | `admin@pandanwangi.local` |
-| Username | `admin` |
+| Item          | Nilai                                              |
+| ------------- | -------------------------------------------------- |
+| URL login     | http://localhost:8000/admin/login                  |
+| Email         | `admin@pandanwangi.local`                          |
+| Username      | `admin`                                            |
 | Password awal | `YcarLcMx8DWTEPtiHGNc2xFAWVUjZUth7yNkWQWqP5FPPjVZ` |
 
 Login bisa memakai **email atau username**. Nilai di atas berasal dari `.env`:
@@ -37,6 +37,13 @@ SUPER_ADMIN_EMAIL=admin@pandanwangi.local
 SUPER_ADMIN_USERNAME=admin
 SUPER_ADMIN_PASSWORD=YcarLcMx8DWTEPtiHGNc2xFAWVUjZUth7yNkWQWqP5FPPjVZ
 ```
+<!-- akses login superadmin -->
+email : admin@pandanwangi.local
+password : YcarLcMx8DWTEPtiHGNc2xFAWVUjZUth7yNkWQWqP5FPPjVZ
+
+<!-- akses login admin konten -->
+email : adminkonten1@pandanwangi.local 
+password :  uI6jVdWk4Z0xq5u0
 
 Akun Super Admin ini dibuat dengan `must_change_password=false`, sehingga setelah login langsung masuk ke dashboard tanpa diminta mengganti kata sandi. Meskipun demikian, sangat disarankan segera mengganti kata sandi melalui menu **Profil Saya → Ganti Kata Sandi** setelah akses awal berhasil. Kata sandi baru minimal 10 karakter, mengandung huruf besar, huruf kecil, dan angka, serta tidak boleh sama dengan email atau username.
 
@@ -54,24 +61,24 @@ Catatan keamanan login:
 
 ### Wajib
 
-| Perangkat | Versi yang disarankan | Keterangan |
-| --- | --- | --- |
-| PHP | 8.3+ | Dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `ctype`, `json`, `tokenizer`, `xml`, `curl`, `dom` |
-| Composer | 2.x | Untuk dependensi PHP |
-| Node.js | 20.19+ atau 22.12+ | Vite 8 membutuhkan Node modern; Node 22 LTS disarankan |
-| npm | 10+ | Ikut terpasang bersama Node.js |
-| MySQL | 8.0+ | Database utama |
-| Git | Terbaru | Untuk mengambil source code |
+| Perangkat | Versi yang disarankan | Keterangan                                                                                                         |
+| --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| PHP       | 8.3+                  | Dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `ctype`, `json`, `tokenizer`, `xml`, `curl`, `dom` |
+| Composer  | 2.x                   | Untuk dependensi PHP                                                                                               |
+| Node.js   | 20.19+ atau 22.12+    | Vite 8 membutuhkan Node modern; Node 22 LTS disarankan                                                             |
+| npm       | 10+                   | Ikut terpasang bersama Node.js                                                                                     |
+| MySQL     | 8.0+                  | Database utama                                                                                                     |
+| Git       | Terbaru               | Untuk mengambil source code                                                                                        |
 
 ### Dibutuhkan untuk fitur tertentu
 
-| Perangkat/ekstensi | Dipakai untuk |
-| --- | --- |
-| Ekstensi PHP `gd` (dengan dukungan WebP) | Memproses dan mengompres gambar unggahan |
-| Ekstensi PHP `exif` | Membaca orientasi foto |
-| Ekstensi PHP `zip` | Fitur backup arsip ZIP |
-| `mysqldump` | Backup database dari panel admin |
-| Laragon / XAMPP / server lokal lain | Cara termudah menyiapkan PHP, MySQL, dan terminal di Windows |
+| Perangkat/ekstensi                       | Dipakai untuk                                                |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| Ekstensi PHP `gd` (dengan dukungan WebP) | Memproses dan mengompres gambar unggahan                     |
+| Ekstensi PHP `exif`                      | Membaca orientasi foto                                       |
+| Ekstensi PHP `zip`                       | Fitur backup arsip ZIP                                       |
+| `mysqldump`                              | Backup database dari panel admin                             |
+| Laragon / XAMPP / server lokal lain      | Cara termudah menyiapkan PHP, MySQL, dan terminal di Windows |
 
 Jika memakai **Laragon**, buka **Laragon → Terminal** agar perintah `php`, `composer`, `node`, `npm`, dan `mysql` langsung tersedia.
 
@@ -313,37 +320,37 @@ Backup membutuhkan `mysqldump`. Jika tidak ada di `PATH`, atur `MYSQL_DUMP_BINAR
 
 ## 6. URL penting
 
-| Halaman | URL |
-| --- | --- |
-| Website publik | http://localhost:8000 |
-| Login admin | http://localhost:8000/admin/login |
-| Dashboard admin | http://localhost:8000/admin |
+| Halaman               | URL                                             |
+| --------------------- | ----------------------------------------------- |
+| Website publik        | http://localhost:8000                           |
+| Login admin           | http://localhost:8000/admin/login               |
+| Dashboard admin       | http://localhost:8000/admin                     |
 | Ganti kata sandi awal | http://localhost:8000/admin/ganti-password-awal |
-| Lupa kata sandi | http://localhost:8000/admin/lupa-password |
-| Peta situs | http://localhost:8000/peta-situs |
-| Sitemap XML | http://localhost:8000/sitemap.xml |
+| Lupa kata sandi       | http://localhost:8000/admin/lupa-password       |
+| Peta situs            | http://localhost:8000/peta-situs                |
+| Sitemap XML           | http://localhost:8000/sitemap.xml               |
 
 ---
 
 ## 7. Perintah harian yang sering dipakai
 
-| Kebutuhan | Perintah |
-| --- | --- |
-| Menjalankan semua proses dev | `composer run dev` |
-| Hanya web server | `php artisan serve` |
-| Hanya Vite | `npm run dev` |
-| Build aset produksi | `npm run build` |
-| Migrasi baru | `php artisan migrate` |
-| Migrasi + seeding | `php artisan migrate --seed` |
-| Reset database + seed | `php artisan migrate:fresh --seed` |
-| Menjalankan seeder saja | `php artisan db:seed` |
-| Membuat symlink storage | `php artisan storage:link` |
-| Membersihkan cache | `php artisan optimize:clear` |
-| Menjalankan test | `php artisan test --compact` |
-| Merapikan format PHP | `vendor/bin/pint --dirty --format agent` |
-| Melihat daftar route | `php artisan route:list` |
-| Melihat log aplikasi | lihat `storage/logs/laravel.log` |
-| Menjalankan penjadwal | `php artisan schedule:work` |
+| Kebutuhan                    | Perintah                                 |
+| ---------------------------- | ---------------------------------------- |
+| Menjalankan semua proses dev | `composer run dev`                       |
+| Hanya web server             | `php artisan serve`                      |
+| Hanya Vite                   | `npm run dev`                            |
+| Build aset produksi          | `npm run build`                          |
+| Migrasi baru                 | `php artisan migrate`                    |
+| Migrasi + seeding            | `php artisan migrate --seed`             |
+| Reset database + seed        | `php artisan migrate:fresh --seed`       |
+| Menjalankan seeder saja      | `php artisan db:seed`                    |
+| Membuat symlink storage      | `php artisan storage:link`               |
+| Membersihkan cache           | `php artisan optimize:clear`             |
+| Menjalankan test             | `php artisan test --compact`             |
+| Merapikan format PHP         | `vendor/bin/pint --dirty --format agent` |
+| Melihat daftar route         | `php artisan route:list`                 |
+| Melihat log aplikasi         | lihat `storage/logs/laravel.log`         |
+| Menjalankan penjadwal        | `php artisan schedule:work`              |
 
 Setelah mengubah menu atau pengaturan situs, cache halaman publik biasanya dibersihkan otomatis. Jika perubahan belum terlihat, jalankan:
 
@@ -375,21 +382,21 @@ php artisan tinker --execute 'App\Models\User::where("username", "admin")->updat
 
 ## 9. Troubleshooting umum
 
-| Gejala | Penyebab | Solusi |
-| --- | --- | --- |
-| `could not find driver` | Ekstensi `pdo_mysql` tidak aktif | Aktifkan di `php.ini`, restart terminal/server |
-| `SQLSTATE[HY000] [1045] Access denied` | User/password database salah | Samakan `.env` dengan user MySQL yang dibuat |
-| `Unknown database 'pandanwangi_web'` | Database belum dibuat | Jalankan langkah 4.4 |
-| Halaman 419 / sesi tidak valid | `APP_KEY` kosong atau cookie bermasalah | `php artisan key:generate`, bersihkan cookie browser |
-| `Unable to locate file in Vite manifest` | Aset belum dibuild | `npm run build` atau `npm run dev` |
-| Gambar unggahan tidak tampil | Symlink storage belum ada | `php artisan storage:link` |
-| Error unggah gambar “Pemrosesan gambar belum tersedia” | Ekstensi `gd`/WebP tidak aktif | Aktifkan `gd` dengan WebP, restart PHP |
-| Perubahan menu/pengaturan tidak muncul | Cache halaman publik | `php artisan optimize:clear` |
-| Login gagal terus | Password salah atau akun terkunci | Tunggu 15 menit atau reset lewat langkah 8 |
-| Muncul soal hitungan saat login | Sudah 3 kali gagal di sesi itu | Jawab soal, atau tutup sesi lalu coba lagi |
-| Backup gagal | `mysqldump` tidak ditemukan | Pasang MySQL client atau set `MYSQL_DUMP_BINARY` |
-| `npm install` terasa aneh / script tidak jalan | `.npmrc` memakai `ignore-scripts=true` | Normal; lanjutkan `npm run build` |
-| Port 8000 dipakai aplikasi lain | Proses lain berjalan | `php artisan serve --port=8001` lalu sesuaikan `APP_URL` |
+| Gejala                                                 | Penyebab                                | Solusi                                                   |
+| ------------------------------------------------------ | --------------------------------------- | -------------------------------------------------------- |
+| `could not find driver`                                | Ekstensi `pdo_mysql` tidak aktif        | Aktifkan di `php.ini`, restart terminal/server           |
+| `SQLSTATE[HY000] [1045] Access denied`                 | User/password database salah            | Samakan `.env` dengan user MySQL yang dibuat             |
+| `Unknown database 'pandanwangi_web'`                   | Database belum dibuat                   | Jalankan langkah 4.4                                     |
+| Halaman 419 / sesi tidak valid                         | `APP_KEY` kosong atau cookie bermasalah | `php artisan key:generate`, bersihkan cookie browser     |
+| `Unable to locate file in Vite manifest`               | Aset belum dibuild                      | `npm run build` atau `npm run dev`                       |
+| Gambar unggahan tidak tampil                           | Symlink storage belum ada               | `php artisan storage:link`                               |
+| Error unggah gambar “Pemrosesan gambar belum tersedia” | Ekstensi `gd`/WebP tidak aktif          | Aktifkan `gd` dengan WebP, restart PHP                   |
+| Perubahan menu/pengaturan tidak muncul                 | Cache halaman publik                    | `php artisan optimize:clear`                             |
+| Login gagal terus                                      | Password salah atau akun terkunci       | Tunggu 15 menit atau reset lewat langkah 8               |
+| Muncul soal hitungan saat login                        | Sudah 3 kali gagal di sesi itu          | Jawab soal, atau tutup sesi lalu coba lagi               |
+| Backup gagal                                           | `mysqldump` tidak ditemukan             | Pasang MySQL client atau set `MYSQL_DUMP_BINARY`         |
+| `npm install` terasa aneh / script tidak jalan         | `.npmrc` memakai `ignore-scripts=true`  | Normal; lanjutkan `npm run build`                        |
+| Port 8000 dipakai aplikasi lain                        | Proses lain berjalan                    | `php artisan serve --port=8001` lalu sesuaikan `APP_URL` |
 
 ---
 

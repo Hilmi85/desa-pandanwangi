@@ -10,81 +10,79 @@ use App\Http\Controllers\Admin\AdminStatisticsController;
 use App\Http\Controllers\Admin\AdminSystemController;
 use App\Http\Controllers\Admin\AdminUtilityController;
 use App\Http\Controllers\Admin\AdminVillageProfileController;
-use App\Http\Controllers\PublicContentController;
-use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PotentialController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\TransparencyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PublicSiteController::class, 'home'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 if (app()->environment(['local', 'testing'])) {
-    Route::view('/styleguide', 'public.styleguide')->name('styleguide');
+    Route::view('/styleguide', 'public.halaman.styleguide')->name('styleguide');
 }
 
 Route::prefix('profil')->name('profile.')->group(function (): void {
-    Route::get('/', [PublicSiteController::class, 'profile'])
-        ->defaults('section', 'overview')
-        ->name('index');
-
-    Route::get('/dusun/{slug}', [PublicSiteController::class, 'hamlet'])->name('hamlet.show');
-
-    Route::get('/{section}', [PublicSiteController::class, 'profile'])
+    Route::get('/', [ProfileController::class, 'index'])->defaults('section', 'overview')->name('index');
+    Route::get('/dusun/{slug}', [ProfileController::class, 'dusun'])->name('hamlet.show');
+    Route::get('/{section}', [ProfileController::class, 'index'])
         ->where('section', 'sejarah|visi-misi|geografis|demografi|pemerintahan|dusun')
         ->name('section');
 });
 
-$publicModules = [
-    'berita' => 'news',
-    'pengumuman' => 'announcements',
-    'agenda' => 'agenda',
-    'layanan' => 'services',
-    'potensi' => 'potentials',
-];
+Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
+Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
+Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
+Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
+Route::get('/agenda', [EventController::class, 'index'])->name('agenda.index');
+Route::get('/agenda/{slug}/kalender.ics', [EventController::class, 'calendar'])->name('agenda.calendar');
+Route::get('/agenda/{slug}', [EventController::class, 'show'])->name('agenda.show');
+Route::get('/layanan', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/layanan/{slug}', [ServiceController::class, 'show'])->name('services.show');
+Route::get('/potensi', [PotentialController::class, 'index'])->name('potentials.index');
+Route::get('/potensi/{slug}', [PotentialController::class, 'show'])->name('potentials.show');
 
-foreach ($publicModules as $path => $module) {
-    if ($path === 'agenda') {
-        Route::get('/agenda/{slug}/kalender.ics', [PublicContentController::class, 'eventCalendar'])
-            ->name('agenda.calendar');
-    }
+Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/galeri/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
 
-    Route::get("/{$path}", [PublicSiteController::class, 'listing'])
-        ->defaults('module', $path)
-        ->name("{$module}.index");
-
-    Route::get("/{$path}/{slug}", [PublicSiteController::class, 'detail'])
-        ->defaults('module', $path)
-        ->name("{$module}.show");
-}
-
-Route::get('/galeri', [PublicSiteController::class, 'gallery'])->name('gallery.index');
-Route::get('/galeri/{slug}', [PublicContentController::class, 'galleryDetail'])->name('gallery.show');
-
-Route::get('/transparansi', [PublicSiteController::class, 'transparency'])->name('transparency.index');
-Route::get('/transparansi/apbdes', [PublicContentController::class, 'budget'])->name('budget.index');
-Route::get('/transparansi/apbdes/{year}', [PublicContentController::class, 'budget'])
+Route::get('/transparansi', [TransparencyController::class, 'index'])->name('transparency.index');
+Route::get('/transparansi/apbdes', [TransparencyController::class, 'apbdes'])->name('budget.index');
+Route::get('/transparansi/apbdes/{year}', [TransparencyController::class, 'apbdes'])
     ->where('year', '20\d{2}')
     ->name('budget.year');
-Route::get('/transparansi/apbdes/{year}/csv', [PublicContentController::class, 'budgetCsv'])
+Route::get('/transparansi/apbdes/{year}/csv', [TransparencyController::class, 'csv'])
     ->where('year', '20\d{2}')
     ->name('budget.csv');
-Route::get('/transparansi/dokumen', [PublicContentController::class, 'documents'])->name('documents.index');
-Route::get('/transparansi/dokumen/{slug}', [PublicContentController::class, 'documentShow'])->name('documents.show');
-Route::get('/transparansi/dokumen/{slug}/unduh', [PublicContentController::class, 'documentDownload'])->name('documents.download');
-Route::get('/transparansi/dokumen/{slug}/lihat', [PublicContentController::class, 'documentPreview'])->name('documents.preview');
-Route::get('/transparansi/{year}', [PublicContentController::class, 'budget'])
+Route::get('/transparansi/dokumen', [DocumentController::class, 'index'])->name('documents.index');
+Route::get('/transparansi/dokumen/{slug}', [DocumentController::class, 'show'])->name('documents.show');
+Route::get('/transparansi/dokumen/{slug}/unduh', [DocumentController::class, 'download'])->name('documents.download');
+Route::get('/transparansi/dokumen/{slug}/lihat', [DocumentController::class, 'preview'])->name('documents.preview');
+Route::get('/transparansi/{year}', [TransparencyController::class, 'apbdes'])
     ->where('year', '20\d{2}')
     ->name('transparency.year');
 
-Route::get('/statistik', [PublicSiteController::class, 'statistics'])->name('statistics');
-Route::get('/statistik.csv', [PublicContentController::class, 'statisticsCsv'])->name('statistics.csv');
-Route::get('/kontak', [PublicSiteController::class, 'contact'])->name('contact');
-Route::post('/kontak', [PublicSiteController::class, 'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
-Route::get('/cari/saran', [PublicSiteController::class, 'searchSuggestions'])->middleware('throttle:60,1')->name('search.suggestions');
-Route::get('/cari', [PublicSiteController::class, 'search'])->middleware('throttle:30,1')->name('search');
-Route::get('/peta-situs', [PublicSiteController::class, 'sitemap'])->name('sitemap');
-Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemapXml'])->name('sitemap.xml');
+Route::get('/statistik', [StatisticsController::class, 'index'])->name('statistics');
+Route::get('/statistik.csv', [StatisticsController::class, 'csv'])->name('statistics.csv');
+Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
+Route::post('/kontak', [ContactController::class, 'submit'])->middleware('throttle:5,1')->name('contact.submit');
+Route::get('/cari/saran', [SearchController::class, 'suggestions'])->middleware('throttle:60,1')->name('search.suggestions');
+Route::get('/cari', [SearchController::class, 'index'])->middleware('throttle:30,1')->name('search');
+Route::get('/peta-situs', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap.xml', [SitemapController::class, 'xml'])->name('sitemap.xml');
 Route::get('/robots.txt', static fn () => response("User-agent: *\nAllow: /\nSitemap: ".route('sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']))->name('robots');
-Route::get('/kebijakan-privasi', [PublicSiteController::class, 'privacy'])->name('privacy');
-Route::get('/halaman/{slug}', [PublicSiteController::class, 'page'])->name('pages.show');
+Route::get('/kebijakan-privasi', [PageController::class, 'privacy'])->name('privacy');
+Route::get('/halaman/{slug}', [PageController::class, 'show'])->name('pages.show');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('admin.headers')->group(function (): void {

@@ -113,7 +113,7 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
-        View::composer('public.layout', static function ($view): void {
+        View::composer('layouts.main', static function ($view): void {
             $view->with((new PublicSiteData)->layoutData());
         });
 
