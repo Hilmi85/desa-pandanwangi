@@ -201,11 +201,11 @@ class PublicContentController extends BasePublicController
         }
 
         $view = match ($module) {
-            'berita' => 'public.berita.index',
-            'pengumuman' => 'public.pengumuman.index',
-            'agenda' => 'public.agenda.index',
-            'layanan' => 'public.layanan.index',
-            'potensi' => 'public.potensi.index',
+            'berita' => 'public.information.news.index',
+            'pengumuman' => 'public.information.announcements.index',
+            'agenda' => 'public.information.agenda.index',
+            'layanan' => 'public.services.information.index',
+            'potensi' => 'public.services.potentials.index',
             default => abort(404),
         };
 
@@ -307,7 +307,7 @@ class PublicContentController extends BasePublicController
                 'mainEntityOfPage' => route($module === 'berita' ? 'news.show' : 'announcements.show', ['slug' => $post->slug]),
             ]];
 
-            $detailView = $module === 'berita' ? 'public.berita.show' : 'public.pengumuman.show';
+            $detailView = $module === 'berita' ? 'public.information.news.show' : 'public.information.announcements.show';
 
             return view($detailView, [
                 'kind' => $module === 'berita' ? 'post' : 'announcement',
@@ -347,7 +347,7 @@ class PublicContentController extends BasePublicController
                 'url' => route('agenda.show', ['slug' => $event->slug]),
             ]];
 
-            return view('public.agenda.show', [
+            return view('public.information.agenda.show', [
                 'kind' => 'event',
                 'item' => $event,
                 'title' => $event->title,
@@ -372,7 +372,7 @@ class PublicContentController extends BasePublicController
             $hours = is_array($settings['service_hours'] ?? null) ? $settings['service_hours'] : [];
             $whatsappMessage = str_replace('{service_name}', $service->name, $service->whatsapp_template ?: ($settings['whatsapp_default_message'] ?? 'Halo, saya ingin bertanya tentang layanan {service_name}.'));
 
-            return view('public.layanan.show', [
+            return view('public.services.information.show', [
                 'kind' => 'service', 'item' => $service, 'title' => $service->name,
                 'metaTitle' => $service->name.' | Informasi Layanan',
                 'metaDescription' => Str::limit(strip_tags($service->short_description ?: $service->description), 160),
@@ -393,7 +393,7 @@ class PublicContentController extends BasePublicController
             request()->attributes->set('public_content_type', 'potential');
             request()->attributes->set('public_content_id', $potential->id);
 
-            return view('public.potensi.show', [
+            return view('public.services.potentials.show', [
                 'kind' => 'potential', 'item' => $potential, 'title' => $potential->name,
                 'metaTitle' => $potential->meta_title ?: $potential->name,
                 'metaDescription' => $potential->meta_description ?: Str::limit(strip_tags($potential->description), 160),
@@ -440,7 +440,7 @@ class PublicContentController extends BasePublicController
         $years = Gallery::query()->published()->whereNotNull('event_date')->get(['event_date'])
             ->map(static fn (Gallery $gallery): int => $gallery->event_date->year)->unique()->sortDesc()->values();
 
-        return view('public.galeri.index', [
+        return view('public.information.gallery.index', [
             'title' => 'Galeri Desa', 'metaTitle' => 'Galeri Desa Pandanwangi',
             'metaDescription' => 'Album foto dan video kegiatan Desa Pandanwangi.',
             'albums' => $query->orderByDesc('event_date')->orderByDesc('published_at')->paginate(12)->withQueryString(),
@@ -461,7 +461,7 @@ class PublicContentController extends BasePublicController
         request()->attributes->set('public_content_type', 'gallery');
         request()->attributes->set('public_content_id', $gallery->id);
 
-        return view('public.galeri.show', [
+        return view('public.information.gallery.show', [
             'gallery' => $gallery,
             'title' => $gallery->title,
             'metaTitle' => $gallery->title.' | Galeri Desa',
@@ -499,7 +499,7 @@ class PublicContentController extends BasePublicController
         $years = BudgetYear::query()->where('status', 'published')->orderByDesc('year')->get();
         $latestYear = $years->first();
 
-        return view('public.transparansi.index', [
+        return view('public.transparency.overview.index', [
             'title' => 'Transparansi Desa',
             'metaTitle' => 'Transparansi Desa Pandanwangi',
             'metaDescription' => 'APBDes, realisasi anggaran, dan dokumen publik Desa Pandanwangi.',
@@ -524,7 +524,7 @@ class PublicContentController extends BasePublicController
         if (! $budgetYear) {
             abort_if($year > 0, 404);
 
-            return view('public.transparansi.apbdes', [
+            return view('public.transparency.budget.index', [
                 'title' => 'APBDes',
                 'metaTitle' => 'APBDes | Transparansi Desa Pandanwangi',
                 'metaDescription' => 'Informasi anggaran dan realisasi APBDes Desa Pandanwangi.',
@@ -556,7 +556,7 @@ class PublicContentController extends BasePublicController
             ->whereHas('category', static fn ($query) => $query->where('slug', 'apbdes'))
             ->orderByDesc('published_at')->get();
 
-        return view('public.budget', [
+        return view('public.transparency.budget.index', [
             'title' => $budgetYear->title,
             'metaTitle' => $budgetYear->title.' | Transparansi Desa Pandanwangi',
             'metaDescription' => 'Rincian anggaran dan realisasi APBDes '.$budgetYear->year.'.',
@@ -611,7 +611,7 @@ class PublicContentController extends BasePublicController
         $categories = Category::query()->where('type', CategoryType::Document->value)->where('is_active', true)->orderBy('sort_order')->get();
         $years = Document::query()->published()->select('year')->distinct()->orderByDesc('year')->pluck('year');
 
-        return view('public.dokumen.index', [
+        return view('public.transparency.documents.index', [
             'title' => 'Dokumen Publik',
             'metaTitle' => 'Dokumen Publik | Desa Pandanwangi',
             'metaDescription' => 'Peraturan desa, APBDes, laporan, dan dokumen publik lainnya.',
@@ -663,7 +663,7 @@ class PublicContentController extends BasePublicController
     {
         $document = Document::query()->published()->with(['category', 'fileMedia'])->where('slug', $slug)->firstOrFail();
 
-        return view('public.dokumen.show', [
+        return view('public.transparency.documents.show', [
             'document' => $document,
             'title' => $document->title,
             'metaTitle' => $document->title.' | Dokumen Publik',
@@ -705,7 +705,7 @@ class PublicContentController extends BasePublicController
             ->with(['items' => static fn ($items) => $items->orderBy('year')->orderBy('sort_order')])
             ->orderBy('sort_order')->get();
 
-        return view('public.statistik.index', [
+        return view('public.transparency.statistics.index', [
             'title' => 'Statistik Desa',
             'metaTitle' => 'Statistik Desa Pandanwangi',
             'metaDescription' => 'Data statistik agregat Desa Pandanwangi menurut tahun dan kategori.',

@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 if (app()->environment(['local', 'testing'])) {
-    Route::view('/styleguide', 'public.halaman.styleguide')->name('styleguide');
+    Route::view('/styleguide', 'public.pages.styleguide')->name('styleguide');
 }
 
 Route::prefix('profil')->name('profile.')->group(function (): void {

@@ -19,6 +19,7 @@ class VillageWebsiteSeeder extends Seeder
             $this->call([
                 SampleContentSeeder::class,
                 SupplementalDemoSeeder::class,
+                HomepageDemoSeeder::class,
             ]);
         }
     }

@@ -18,7 +18,7 @@ class PageController extends BasePublicController
     {
         $page = Page::query()->published()->where('slug', $slug)->firstOrFail();
 
-        return view('public.halaman.show', [
+        return view('public.pages.show', [
             'page' => $page,
             'title' => $page->title,
             'metaTitle' => $page->meta_title ?: $page->title,

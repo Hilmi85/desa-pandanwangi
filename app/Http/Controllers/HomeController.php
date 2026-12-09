@@ -68,7 +68,7 @@ class HomeController extends BasePublicController
             'telephone' => $site['phone'] ?? '',
         ];
 
-        return view('public.beranda.index', $data + [
+        return view('public.home.index', $data + [
             'headName' => $site['head_name'] ?? '',
             'headPhoto' => $layoutData['media'][(int) ($site['head_photo_media_id'] ?? 0)] ?? null,
             'mapEmbedUrl' => $mapEmbedUrl,

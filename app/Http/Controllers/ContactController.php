@@ -19,7 +19,7 @@ class ContactController extends BasePublicController
         $todayHours = $this->serviceHoursForDay($hours, strtolower($today));
         $embedUrl = $this->safeEmbedUrl($settings['map_embed_url'] ?? null);
 
-        return view('public.kontak.index', [
+        return view('public.contact.index', [
             'title' => 'Kontak dan Lokasi',
             'metaTitle' => 'Kontak dan Lokasi | '.($settings['village_name'] ?? 'Desa Pandanwangi'),
             'metaDescription' => 'Alamat, kanal kontak, jam pelayanan, dan lokasi kantor desa.',

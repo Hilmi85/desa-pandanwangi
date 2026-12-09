@@ -26,7 +26,7 @@ class SearchController extends BasePublicController
         $search = app(PublicSearch::class);
         $results = mb_strlen($query) >= 3 ? $search->results($query, $kind) : null;
 
-        return view('public.pencarian.index', [
+        return view('public.search.index', [
             'title' => 'Pencarian',
             'metaTitle' => 'Pencarian Informasi Desa',
             'metaDescription' => 'Cari berita, agenda, dokumen, layanan, dan potensi Desa Pandanwangi.',

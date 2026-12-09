@@ -2,13 +2,13 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 const menu = document.querySelector('[data-open-menu]');
 const mobileNavigation = document.querySelector('#mobile-navigation');
-const closeMenu = () => {
+const closeMenu = ({ restoreFocus = true } = {}) => {
     if (!mobileNavigation || mobileNavigation.hidden) return;
     mobileNavigation.hidden = true;
     document.body.classList.remove('has-mobile-navigation');
     menu?.setAttribute('aria-expanded', 'false');
     mobileNavigation.querySelectorAll('details[open]').forEach((dropdown) => { dropdown.open = false; });
-    menu?.focus();
+    if (restoreFocus) menu?.focus();
 };
 
 menu?.addEventListener('click', () => {
@@ -34,7 +34,7 @@ mobileNavigation?.addEventListener('keydown', (event) => {
         return;
     }
     if (event.key !== 'Tab') return;
-    const focusable = [...mobileNavigation.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled])')];
+    const focusable = [...mobileNavigation.querySelectorAll('a[href], summary, button:not([disabled]), input:not([disabled]), select:not([disabled])')];
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) {
@@ -45,6 +45,15 @@ mobileNavigation?.addEventListener('keydown', (event) => {
         first?.focus();
     }
 });
+const mobileNavigationViewport = window.matchMedia('(max-width: 1023px)');
+const closeMenuOnDesktop = (event) => {
+    if (!event.matches) closeMenu({ restoreFocus: false });
+};
+if (typeof mobileNavigationViewport.addEventListener === 'function') {
+    mobileNavigationViewport.addEventListener('change', closeMenuOnDesktop);
+} else {
+    mobileNavigationViewport.addListener(closeMenuOnDesktop);
+}
 
 const desktopDropdowns = [...document.querySelectorAll('.desktop-nav .nav-dropdown')];
 const closeDesktopDropdowns = (except) => {
@@ -291,47 +300,43 @@ document.querySelectorAll('[data-live-filter]').forEach((input) => {
 document.querySelectorAll('[data-rotator]').forEach((rotator) => {
     const slides = [...rotator.querySelectorAll('[data-slide]')];
     if (slides.length < 2) return;
-    const status = rotator.querySelector('[data-slide-status]');
-    const pauseButton = rotator.querySelector('[data-slide-pause]');
+
+    const interval = 3000;
     let active = 0;
-    let paused = prefersReducedMotion;
-    let timer;
-    if (paused && pauseButton) {
-        pauseButton.setAttribute('aria-pressed', 'true');
-        const label = pauseButton.querySelector('[data-slide-pause-label]');
-        if (label) label.textContent = 'Putar';
-    }
+    let timer = null;
+
     const showSlide = (index) => {
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, slideIndex) => {
             slide.hidden = slideIndex !== active;
             slide.classList.toggle('is-active', slideIndex === active);
         });
-        if (status) status.textContent = `${active + 1} / ${slides.length}`;
     };
-    const advance = () => showSlide(active + 1);
-    const schedule = () => {
+
+    const stop = () => {
         window.clearInterval(timer);
-        if (!paused) timer = window.setInterval(advance, 6500);
+        timer = null;
     };
-    rotator.querySelector('[data-slide-prev]')?.addEventListener('click', () => { showSlide(active - 1); schedule(); });
-    rotator.querySelector('[data-slide-next]')?.addEventListener('click', () => { showSlide(active + 1); schedule(); });
-    pauseButton?.addEventListener('click', () => {
-        paused = !paused;
-        pauseButton.setAttribute('aria-pressed', String(paused));
-        const label = pauseButton.querySelector('[data-slide-pause-label]');
-        if (label) label.textContent = paused ? 'Putar' : 'Jeda';
-        schedule();
-    });
+
+    const start = () => {
+        stop();
+        if (!prefersReducedMotion) timer = window.setInterval(() => showSlide(active + 1), interval);
+    };
+
     let startX = null;
     rotator.addEventListener('pointerdown', (event) => { startX = event.clientX; });
     rotator.addEventListener('pointerup', (event) => {
         if (startX === null || Math.abs(event.clientX - startX) < 45) return;
         showSlide(active + (event.clientX < startX ? 1 : -1));
-        schedule();
+        start();
         startX = null;
     });
-    schedule();
+    rotator.addEventListener('pointerenter', stop);
+    rotator.addEventListener('pointerleave', start);
+    rotator.addEventListener('focusin', stop);
+    rotator.addEventListener('focusout', start);
+
+    start();
 });
 
 document.querySelectorAll('[data-count-up]').forEach((element) => {

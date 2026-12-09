@@ -33,7 +33,7 @@ class CheckPublicMaintenanceMode
         }
 
         return response()
-            ->view('public.halaman.maintenance', ['title' => 'Sedang dalam perbaikan'])
+            ->view('public.pages.maintenance', ['title' => 'Sedang dalam perbaikan'])
             ->setStatusCode(503)
             ->header('Retry-After', '3600')
             ->header('X-Robots-Tag', 'noindex, nofollow');
