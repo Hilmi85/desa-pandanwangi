@@ -18,7 +18,7 @@
     <div class="admin-backdrop" data-admin-backdrop hidden></div>
     <aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
         <a class="admin-brand" href="{{ route('admin.dashboard') }}">
-            <span class="admin-brand__mark" aria-hidden="true">P</span>
+            <img class="admin-brand__logo" src="{{ asset('images/lambang-kabupaten-jombang.png') }}" alt="Lambang Kabupaten Jombang" width="48" height="48">
             <span><strong>Desa Pandanwangi</strong><small>Panel Admin</small></span>
         </a>
         <nav class="admin-nav">

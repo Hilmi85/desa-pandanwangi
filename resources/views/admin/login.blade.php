@@ -5,7 +5,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head><body class="admin-login-page">
     <main class="admin-login-card">
-        <a class="admin-brand admin-brand--login" href="{{ route('home') }}"><span class="admin-brand__mark" aria-hidden="true">P</span><span><strong>Desa Pandanwangi</strong><small>Panel Admin</small></span></a>
+        <a class="admin-brand admin-brand--login" href="{{ route('home') }}"><img class="admin-brand__logo" src="{{ asset('images/lambang-kabupaten-jombang.png') }}" alt="Lambang Kabupaten Jombang" width="48" height="48"><span><strong>Desa Pandanwangi</strong><small>Panel Admin</small></span></a>
         <h1>Selamat datang</h1><p>Masuk untuk mengelola informasi website desa.</p>
         @if(session('status'))<div class="admin-alert admin-alert--success" role="status">{{ session('status') }}</div>@endif
         @if($errors->any())<div class="admin-alert admin-alert--danger" role="alert">{{ $errors->first() }}</div>@endif
