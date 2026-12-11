@@ -1,50 +1,60 @@
-
-# ==========================================
-# INTERNAL AI DEVELOPMENT CONFIGURATION
-# ==========================================
-/.agents/
-/.claude/
-/prompts/
-/AGENTS.md
-/CLAUDE.md
-/opencode.json
-/boost.json
-/.mcp.json
-
-# ==========================================
-# ENVIRONMENT & SECRETS
-# ==========================================
+# Secrets, credentials, and local configuration
 .env
 .env.*
 !.env.example
 .auth.json
 auth.json
-
-# ==========================================
-# LOCAL DEVELOPER CONFIGURATION
-# ==========================================
 /.npmrc
 /.aws/
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
 
-# ==========================================
-# LOGS & CACHE
-# ==========================================
-*.log
-.phpunit.result.cache
-/.phpunit.cache
+# Internal AI instructions and local editor settings
+/.agents/
+/.claude/
+/prompts/
+AGENTS.md
+CLAUDE.md
+/opencode.json
+/boost.json
+/.mcp.json
+/.codex/
+/.cursor/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+/.phpactor.json
+_ide_helper.php
 
-# ==========================================
-# DEPENDENCIES
-# ==========================================
+# Local setup guide and internal planning notes
+/PANDUAN-SETUP-LOKAL.md
+/docs/panduan-menjalankan-project.md
+/docs/audit-task6.md
+/docs/gap-report.md
+/docs/redesign.md
+
+# Dependencies
 /vendor/
 /node_modules/
 
-# ==========================================
-# LARAVEL RUNTIME & GENERATED FILES
-# ==========================================
+# Logs, temporary files, and test cache
+*.log
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.phpunit.result.cache
+/.phpunit.cache/
+
+# Laravel runtime files
 /storage/logs/*
 !/storage/logs/.gitignore
-
 /storage/framework/cache/*
 !/storage/framework/cache/.gitignore
 /storage/framework/sessions/*
@@ -59,66 +69,24 @@ auth.json
 !/storage/app/private/.gitignore
 /bootstrap/cache/*.php
 
-# ==========================================
-# BUILD & GENERATED ASSETS
-# ==========================================
-/public/build
+# Generated frontend assets
+/public/build/
 /public/hot
 /public/storage
 /public/fonts-manifest.dev.json
 
-# ==========================================
-# DATABASE & BACKUPS
-# ==========================================
-*.sqlite
-*.sqlite3
-*.db
-*.sqlite-*
-*.sqlite3-*
-*.db-*
+# Local databases and backups
+*.sqlite*
+*.db*
 *.sql
 *.bak
 *.backup
 *.dump
-
-# Keep the previously inspected safe SQL setup files
+*.sql.gz
 !database/scripts/create_database.sql
-!database/scripts/create_app_user.sql.example
 
-# ==========================================
-# PRIVATE KEYS & CERTIFICATES
-# ==========================================
-*.pem
-*.key
-*.p8
-*.p12
-*.pfx
-
-# ==========================================
-# IDE & EDITOR
-# ==========================================
-/.codex
-/.cursor
-/.idea
-/.nova
-/.vscode
-/.zed
-/.phpactor.json
-_ide_helper.php
-
-# ==========================================
-# OPERATING SYSTEM
-# ==========================================
+# Operating system files
 .DS_Store
 Thumbs.db
 Homestead.json
 Homestead.yaml
-
-# ==========================================
-# LOCAL SETUP GUIDE & INTERNAL DEVELOPMENT NOTES
-# ==========================================
-/PANDUAN-SETUP-LOKAL.md
-/docs/panduan-menjalankan-project.md
-/docs/audit-task6.md
-/docs/gap-report.md
-/docs/redesign.md
