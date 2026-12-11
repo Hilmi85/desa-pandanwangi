@@ -24,6 +24,7 @@ auth.json
 # LOCAL DEVELOPER CONFIGURATION
 # ==========================================
 /.npmrc
+/.aws/
 
 # ==========================================
 # LOGS & CACHE
@@ -52,6 +53,8 @@ auth.json
 !/storage/framework/views/.gitignore
 /storage/framework/testing/*
 !/storage/framework/testing/.gitignore
+/storage/framework/disks/*
+!/storage/framework/disks/.gitignore
 /storage/app/private/*
 !/storage/app/private/.gitignore
 /bootstrap/cache/*.php
@@ -70,6 +73,9 @@ auth.json
 *.sqlite
 *.sqlite3
 *.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
 *.sql
 *.bak
 *.backup
@@ -84,6 +90,7 @@ auth.json
 # ==========================================
 *.pem
 *.key
+*.p8
 *.p12
 *.pfx
 
@@ -106,6 +113,11 @@ _ide_helper.php
 Thumbs.db
 Homestead.json
 Homestead.yaml
+
+# ==========================================
+# LOCAL SETUP GUIDE & INTERNAL DEVELOPMENT NOTES
+# ==========================================
+/PANDUAN-SETUP-LOKAL.md
 /docs/panduan-menjalankan-project.md
 /docs/audit-task6.md
 /docs/gap-report.md
