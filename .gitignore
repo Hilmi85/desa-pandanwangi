@@ -1,26 +1,108 @@
-*.log
-.DS_Store
+
+# ==========================================
+# INTERNAL AI DEVELOPMENT CONFIGURATION
+# ==========================================
+/.agents/
+/.claude/
+/prompts/
+/AGENTS.md
+/CLAUDE.md
+/opencode.json
+/boost.json
+/.mcp.json
+
+# ==========================================
+# ENVIRONMENT & SECRETS
+# ==========================================
 .env
-.env.backup
-.env.production
-.phpactor.json
+.env.*
+!.env.example
+.auth.json
+auth.json
+
+# ==========================================
+# LOCAL DEVELOPER CONFIGURATION
+# ==========================================
+/.npmrc
+
+# ==========================================
+# LOGS & CACHE
+# ==========================================
+*.log
 .phpunit.result.cache
+/.phpunit.cache
+
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+/vendor/
+/node_modules/
+
+# ==========================================
+# LARAVEL RUNTIME & GENERATED FILES
+# ==========================================
+/storage/logs/*
+!/storage/logs/.gitignore
+
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/bootstrap/cache/*.php
+
+# ==========================================
+# BUILD & GENERATED ASSETS
+# ==========================================
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# ==========================================
+# DATABASE & BACKUPS
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.bak
+*.backup
+*.dump
+
+# Keep the previously inspected safe SQL setup files
+!database/scripts/create_database.sql
+!database/scripts/create_app_user.sql.example
+
+# ==========================================
+# PRIVATE KEYS & CERTIFICATES
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# IDE & EDITOR
+# ==========================================
 /.codex
 /.cursor
 /.idea
 /.nova
-/.phpunit.cache
 /.vscode
 /.zed
-/auth.json
-/node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
-/storage/*.key
-/vendor
+/.phpactor.json
 _ide_helper.php
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
 Homestead.json
 Homestead.yaml
-Thumbs.db
