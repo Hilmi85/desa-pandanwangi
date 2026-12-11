@@ -339,6 +339,67 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
     start();
 });
 
+document.querySelectorAll('[data-news-carousel]').forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll('[data-news-slide]')];
+    const items = [...carousel.querySelectorAll('[data-news-item]')];
+    const toggle = carousel.querySelector('[data-news-toggle]');
+    if (slides.length < 2) return;
+
+    let active = 0;
+    let paused = prefersReducedMotion;
+    let timer = null;
+
+    const show = (index) => {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== active; });
+        items.forEach((item, itemIndex) => {
+            const isActive = itemIndex === active;
+            item.classList.toggle('is-active', isActive);
+            if (isActive) item.setAttribute('aria-current', 'true');
+            else item.removeAttribute('aria-current');
+        });
+    };
+
+    const stop = () => {
+        window.clearInterval(timer);
+        timer = null;
+    };
+
+    const start = () => {
+        stop();
+        if (paused || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+        timer = window.setInterval(() => show(active + 1), 5000);
+    };
+
+    const updateToggle = () => {
+        if (!toggle) return;
+        const label = paused ? 'Putar pergantian berita' : 'Jeda pergantian berita';
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        toggle.querySelectorAll('[data-news-toggle-icon]').forEach((icon) => {
+            icon.hidden = (icon.dataset.newsToggleIcon === 'pause') === paused;
+        });
+    };
+
+    items.forEach((item, index) => {
+        item.addEventListener('pointerenter', () => show(index));
+        item.addEventListener('focus', () => show(index));
+    });
+    toggle?.addEventListener('click', () => {
+        paused = !paused;
+        updateToggle();
+        start();
+    });
+    carousel.addEventListener('pointerenter', stop);
+    carousel.addEventListener('pointerleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', () => window.setTimeout(start, 0));
+    document.addEventListener('visibilitychange', start);
+
+    updateToggle();
+    start();
+});
+
 document.querySelectorAll('[data-count-up]').forEach((element) => {
     const target = Number(element.dataset.countUp);
     if (!Number.isFinite(target) || target <= 0 || !('IntersectionObserver' in window)) return;

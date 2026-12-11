@@ -26,7 +26,7 @@ class HomeController extends BasePublicController
             $otherNews = (clone $newsQuery)
                 ->when($featuredNews, static fn ($query) => $query->whereKeyNot($featuredNews->getKey()))
                 ->orderByDesc('published_at')
-                ->limit(2)
+                ->limit(3)
                 ->get();
 
             return [

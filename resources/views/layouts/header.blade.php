@@ -3,9 +3,9 @@
         <div class="site-header__inner container-shell">
             <a class="brand" href="{{ route('home') }}" aria-label="Beranda {{ $settings['village_name'] ?? 'Desa Pandanwangi' }}">
                 @if (!empty($settings['logo_media_id']) && isset($media[(int) $settings['logo_media_id']]))
-                    <img class="brand__logo" src="{{ $media[(int) $settings['logo_media_id']]->url('thumbnail') }}" alt="Logo {{ $settings['village_name'] ?? 'desa' }}" width="48" height="48">
+                    <img class="brand__logo" src="{{ $media[(int) $settings['logo_media_id']]->url('thumbnail') }}" alt="Lambang Kabupaten Jombang" width="48" height="48">
                 @else
-                    <span class="brand__mark" aria-hidden="true">{{ mb_substr($settings['village_name'] ?? 'DP', 0, 1) }}</span>
+                    <img class="brand__logo" src="{{ asset('images/lambang-kabupaten-jombang.png') }}" alt="Lambang Kabupaten Jombang" width="48" height="48">
                 @endif
                 <span><strong>{{ $settings['village_name'] ?? 'Desa Pandanwangi' }}</strong><small>{{ $settings['tagline'] ?? 'Informasi resmi desa' }}</small></span>
             </a>

@@ -24,9 +24,18 @@
             ->values();
 
         $heroPhotos = [
-            ['src' => asset('images/banners/alun-alun-pandanwangi.webp'), 'alt' => 'Alun-alun Sombang Santri Desa Pandanwangi', 'width' => 473, 'height' => 266],
-            ['src' => asset('images/banners/masjid-pandanwangi.webp'), 'alt' => 'Masjid Desa Pandanwangi', 'width' => 376, 'height' => 280],
+            ['src' => asset('images/banners/pertanian-jombang.webp'), 'alt' => 'Petani menanam padi di sawah Kabupaten Jombang', 'width' => 1200, 'height' => 675],
+            ['src' => asset('images/banners/masjid-agung-jombang.webp'), 'alt' => 'Masjid Agung Baitul Mukminin Jombang', 'width' => 1200, 'height' => 675],
+            ['src' => asset('images/banners/kebun-durian-wonosalam.webp'), 'alt' => 'Petani merawat tanaman durian di Wonosalam, Jombang', 'width' => 1200, 'height' => 675],
+            ['src' => asset('images/banners/sungai-brantas-megaluh.webp'), 'alt' => 'Perahu melintasi Sungai Brantas di Megaluh saat senja', 'width' => 1200, 'height' => 675],
+            ['src' => asset('images/banners/kebun-jeruk-jombang.webp'), 'alt' => 'Petani memetik jeruk di kebun Desa Ngampungan, Jombang', 'width' => 1200, 'height' => 675],
         ];
+
+        $heroBanners = $banners->values();
+        $heroSlides = collect($heroPhotos)->map(fn (array $photo, int $index): array => [
+            'photo' => $photo,
+            'banner' => $heroBanners->isNotEmpty() ? $heroBanners->get($index % $heroBanners->count()) : null,
+        ]);
 
         $quickLinks = $quick_links ?? collect();
         if ($quickLinks->isEmpty()) {
@@ -39,24 +48,25 @@
         }
     @endphp
 
-    <section class="hero" aria-labelledby="hero-title" @if($banners->isNotEmpty()) data-rotator @endif>
-        @if ($banners->isNotEmpty())
+    <section class="hero" aria-labelledby="hero-title" @if($heroSlides->isNotEmpty()) data-rotator @endif>
+        @if ($heroSlides->isNotEmpty())
             <div class="hero__slides" aria-live="polite">
-                @foreach ($banners as $index => $banner)
-                    @php($heroPhoto = $heroPhotos[$index % count($heroPhotos)])
+                @foreach ($heroSlides as $index => $slide)
+                    @php($heroPhoto = $slide['photo'])
+                    @php($banner = $slide['banner'])
                     <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" data-slide @if($index !== 0) hidden @endif>
                         <img class="hero-slide__image" src="{{ $heroPhoto['src'] }}" alt="{{ $heroPhoto['alt'] }}" width="{{ $heroPhoto['width'] }}" height="{{ $heroPhoto['height'] }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}" @if($index > 0) loading="lazy" @endif>
                         <div class="hero-slide__shade"></div>
                         <div class="hero-slide__content">
                             <p class="hero-badge"><i aria-hidden="true"></i> Pemerintah {{ $settings['village_name'] ?? 'Desa Pandanwangi' }}</p>
-                            @php($heroTitle = $banner->title ?: ($settings['welcome_title'] ?? 'Selamat Datang di Desa Pandanwangi'))
+                            @php($heroTitle = $banner?->title ?: ($settings['welcome_title'] ?? 'Selamat Datang di Desa Pandanwangi'))
                             @if ($index === 0)
                                 <h1 id="hero-title">{{ $heroTitle }}</h1>
                             @else
                                 <h2 class="hero-slide__title">{{ $heroTitle }}</h2>
                             @endif
-                            @if ($banner->subtitle)<p>{{ $banner->subtitle }}</p>@elseif(filled($settings['tagline'] ?? null))<p>{{ $settings['tagline'] }}</p>@endif
-                            @if ($banner->link_url)<a class="button button--light" href="{{ \App\SafePublicUrl::normalize($banner->link_url) }}" @if(str_starts_with($banner->link_url, 'https://') || str_starts_with($banner->link_url, 'http://')) target="_blank" rel="noopener noreferrer" @endif>{{ $banner->button_text ?: 'Jelajahi' }}</a>@endif
+                            @if ($banner?->subtitle)<p>{{ $banner->subtitle }}</p>@elseif(filled($settings['tagline'] ?? null))<p>{{ $settings['tagline'] }}</p>@endif
+                            @if ($banner?->link_url)<a class="button button--light" href="{{ \App\SafePublicUrl::normalize($banner->link_url) }}" @if(str_starts_with($banner->link_url, 'https://') || str_starts_with($banner->link_url, 'http://')) target="_blank" rel="noopener noreferrer" @endif>{{ $banner->button_text ?: 'Jelajahi' }}</a>@endif
                         </div>
                     </article>
                 @endforeach
@@ -64,7 +74,7 @@
         @else
             <div class="hero__fallback">
                 <div class="hero__photo-collage" aria-hidden="true">
-                    @foreach ($heroPhotos as $heroPhoto)
+                    @foreach (array_slice($heroPhotos, 0, 2) as $heroPhoto)
                         <img src="{{ $heroPhoto['src'] }}" alt="" width="{{ $heroPhoto['width'] }}" height="{{ $heroPhoto['height'] }}" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                     @endforeach
                 </div>
@@ -141,13 +151,64 @@
     @endif
 
     @if ($featuredNews || $otherNews->isNotEmpty())
-        @php($homeNewsItems = collect([$featuredNews])->filter()->merge($otherNews)->take(3))
+        @php($homeNewsItems = collect([$featuredNews])->filter()->merge($otherNews)->take(4)->values())
         <section class="section-block home-news" aria-labelledby="news-title">
             <div class="section-heading section-heading--compact"><div><p class="eyebrow">Kabar terbaru</p><h2 id="news-title">Berita Desa</h2><p>Informasi kegiatan dan perkembangan Desa Pandanwangi.</p></div><a class="button button--secondary" href="{{ route('news.index') }}">Semua berita <x-icon name="arrow-right" size="18" /></a></div>
-            <div class="content-grid content-grid--three home-news__grid">
-                @foreach ($homeNewsItems as $news)
-                    @include('public.partials.card', ['item' => $news, 'kind' => 'news'])
-                @endforeach
+            <div class="home-news__layout" data-news-carousel>
+                <div class="home-news__carousel" aria-label="Berita terkini" aria-roledescription="carousel">
+                    @foreach ($homeNewsItems as $index => $news)
+                        @php($newsMedia = $news->thumbnail)
+                        <a class="home-news__featured" href="{{ route('news.show', ['slug' => $news->slug]) }}" data-news-slide @if ($index !== 0) hidden @endif>
+                            @if ($newsMedia)
+                                <img class="home-news__featured-image" src="{{ $newsMedia->url('medium') }}" alt="{{ $newsMedia->alt_text ?: $news->title }}" width="{{ $newsMedia->width ?: 800 }}" height="{{ $newsMedia->height ?: 520 }}" @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+                            @else
+                                <span class="home-news__featured-image home-news__featured-image--empty" aria-hidden="true"><x-icon name="book-open" size="48" /></span>
+                            @endif
+                            <span class="home-news__shade" aria-hidden="true"></span>
+                            <span class="home-news__featured-body">
+                                <span class="home-news__badge">{{ $news->category?->name ?? 'Berita Desa' }}</span>
+                                <strong class="home-news__featured-title">{{ $news->title }}</strong>
+                                @php($newsExcerpt = trim(strip_tags((string) ($news->excerpt ?: $news->content))))
+                                @if ($newsExcerpt !== '')
+                                    <span class="home-news__featured-summary">{{ \Illuminate\Support\Str::limit($newsExcerpt, 150) }}</span>
+                                @endif
+                                <span class="home-news__meta">
+                                    @if ($news->published_at)
+                                        <time datetime="{{ $news->published_at->toIso8601String() }}">{{ $news->published_at->locale('id')->translatedFormat('j F Y') }}</time>
+                                        <span aria-hidden="true">•</span>
+                                    @endif
+                                    <span>{{ $news->author?->name ?? 'Pemerintah Desa Pandanwangi' }}</span>
+                                </span>
+                            </span>
+                        </a>
+                    @endforeach
+                    @if ($homeNewsItems->count() > 1)
+                        <button class="home-news__toggle" type="button" data-news-toggle aria-label="Jeda pergantian berita" title="Jeda pergantian berita">
+                            <span data-news-toggle-icon="pause"><x-icon name="pause" size="18" /></span>
+                            <span data-news-toggle-icon="play" hidden><x-icon name="play" size="18" /></span>
+                        </button>
+                    @endif
+                </div>
+                <div class="home-news__list {{ $homeNewsItems->count() < 4 ? 'home-news__list--compact' : '' }}">
+                    @foreach ($homeNewsItems as $index => $news)
+                        @php($newsMedia = $news->thumbnail)
+                        <a class="home-news__item {{ $index === 0 ? 'is-active' : '' }}" href="{{ route('news.show', ['slug' => $news->slug]) }}" data-news-item @if ($index === 0) aria-current="true" @endif>
+                            <span class="home-news__item-thumb">
+                                @if ($newsMedia)
+                                    <img src="{{ $newsMedia->url('medium') }}" alt="" width="{{ $newsMedia->width ?: 800 }}" height="{{ $newsMedia->height ?: 520 }}" loading="lazy" decoding="async">
+                                @else
+                                    <span class="home-news__item-thumb--empty" aria-hidden="true"><x-icon name="book-open" size="22" /></span>
+                                @endif
+                            </span>
+                            <span class="home-news__item-body">
+                                <strong class="home-news__item-title">{{ $news->title }}</strong>
+                                @if ($news->published_at)
+                                    <span class="home-news__date"><x-icon name="calendar" size="14" /> <time datetime="{{ $news->published_at->toIso8601String() }}">{{ $news->published_at->locale('id')->translatedFormat('j F Y') }}</time></span>
+                                @endif
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </section>
     @endif

@@ -9,9 +9,9 @@
             <section class="footer-intro">
                 <a class="footer-brand" href="{{ route('home') }}">
                     @if (! empty($settings['logo_media_id']) && isset($media[(int) $settings['logo_media_id']]))
-                        <img class="footer-brand__logo" src="{{ $media[(int) $settings['logo_media_id']]->url('thumbnail') }}" alt="Logo {{ $settings['village_name'] ?? 'desa' }}" width="48" height="48" loading="lazy">
+                        <img class="footer-brand__logo" src="{{ $media[(int) $settings['logo_media_id']]->url('thumbnail') }}" alt="Lambang Kabupaten Jombang" width="48" height="48" loading="lazy">
                     @else
-                        <span class="footer-brand__mark" aria-hidden="true">{{ mb_substr($settings['village_name'] ?? 'DP', 0, 1) }}</span>
+                        <img class="footer-brand__logo" src="{{ asset('images/lambang-kabupaten-jombang.png') }}" alt="Lambang Kabupaten Jombang" width="48" height="48" loading="lazy">
                     @endif
                     <span>
                         <strong>{{ $settings['village_name'] ?? 'Desa Pandanwangi' }}</strong>
