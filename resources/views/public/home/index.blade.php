@@ -23,6 +23,11 @@
             ->take(10)
             ->values();
 
+        $heroPhotos = [
+            ['src' => asset('images/banners/alun-alun-pandanwangi.webp'), 'alt' => 'Alun-alun Sombang Santri Desa Pandanwangi', 'width' => 473, 'height' => 266],
+            ['src' => asset('images/banners/masjid-pandanwangi.webp'), 'alt' => 'Masjid Desa Pandanwangi', 'width' => 376, 'height' => 280],
+        ];
+
         $quickLinks = $quick_links ?? collect();
         if ($quickLinks->isEmpty()) {
             $quickLinks = collect([
@@ -38,8 +43,9 @@
         @if ($banners->isNotEmpty())
             <div class="hero__slides" aria-live="polite">
                 @foreach ($banners as $index => $banner)
+                    @php($heroPhoto = $heroPhotos[$index % count($heroPhotos)])
                     <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" data-slide @if($index !== 0) hidden @endif>
-                        @if ($banner->media)<img class="hero-slide__image" src="{{ $banner->media->url('medium') }}" alt="{{ $banner->media->alt_text ?: $banner->title }}" width="{{ $banner->media->width ?: 1600 }}" height="{{ $banner->media->height ?: 760 }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}" @if($index > 0) loading="lazy" @endif>@endif
+                        <img class="hero-slide__image" src="{{ $heroPhoto['src'] }}" alt="{{ $heroPhoto['alt'] }}" width="{{ $heroPhoto['width'] }}" height="{{ $heroPhoto['height'] }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}" @if($index > 0) loading="lazy" @endif>
                         <div class="hero-slide__shade"></div>
                         <div class="hero-slide__content">
                             <p class="hero-badge"><i aria-hidden="true"></i> Pemerintah {{ $settings['village_name'] ?? 'Desa Pandanwangi' }}</p>
@@ -57,6 +63,11 @@
             </div>
         @else
             <div class="hero__fallback">
+                <div class="hero__photo-collage" aria-hidden="true">
+                    @foreach ($heroPhotos as $heroPhoto)
+                        <img src="{{ $heroPhoto['src'] }}" alt="" width="{{ $heroPhoto['width'] }}" height="{{ $heroPhoto['height'] }}" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                    @endforeach
+                </div>
                 <p class="hero-badge"><i aria-hidden="true"></i> Website resmi pemerintah desa</p>
                 <h1 id="hero-title">{{ $welcomeTitle }}</h1>
                 <p>{{ $settings['tagline'] ?? 'Informasi, kegiatan, dan potensi Desa Pandanwangi.' }}</p>

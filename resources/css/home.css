@@ -1,3 +1,23 @@
+/* Homepage hero uses the two village photos as its banner imagery. */
+body.page-home .hero__fallback { background: #020617; }
+body.page-home .hero__fallback > .hero__photo-collage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+body.page-home .hero__photo-collage img { width: 100%; height: 100%; object-fit: cover; }
+body.page-home .hero__photo-collage::after {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgb(2 6 23 / 88%), rgb(2 6 23 / 55%) 55%, rgb(2 6 23 / 28%)),
+        linear-gradient(0deg, rgb(2 6 23 / 72%), transparent 62%);
+    content: '';
+}
+body.page-home .hero__fallback > *:not(.hero__photo-collage) { z-index: 1; }
+
 /* Home sections below the hero use the same restrained village style as profile pages. */
 body.page-home .main-content > .section-block { margin-block: clamp(2.6rem, 5vw, 4.5rem); }
 body.page-home .main-content > .section-block .eyebrow { display: block; width: fit-content; margin: 0 0 .45rem; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; color: var(--primary-700); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
