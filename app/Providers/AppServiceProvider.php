@@ -113,7 +113,7 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
-        View::composer('layouts.main', static function ($view): void {
+        View::composer(['layouts.main', 'admin.layout', 'admin.login', 'admin.forgot-password', 'admin.reset-password'], static function ($view): void {
             $view->with((new PublicSiteData)->layoutData());
         });
 

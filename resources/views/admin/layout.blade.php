@@ -7,6 +7,7 @@
     <meta name="robots" content="noindex,nofollow,noarchive">
     <meta name="theme-color" content="#1F7A45">
     <title>@yield('title', 'Panel Admin | Desa Pandanwangi')</title>
+    @include('admin.partials.favicon')
     <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -18,7 +19,7 @@
     <div class="admin-backdrop" data-admin-backdrop hidden></div>
     <aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
         <a class="admin-brand" href="{{ route('admin.dashboard') }}">
-            <img class="admin-brand__logo" src="{{ asset('images/lambang-kabupaten-jombang.png') }}" alt="Lambang Kabupaten Jombang" width="48" height="48">
+            @include('admin.partials.brand-logo')
             <span><strong>Desa Pandanwangi</strong><small>Panel Admin</small></span>
         </a>
         <nav class="admin-nav">
